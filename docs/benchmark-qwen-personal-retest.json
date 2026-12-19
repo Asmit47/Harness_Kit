@@ -1,0 +1,165 @@
+{
+  "dataset": "phase1-v1",
+  "model": "qwen3:4b",
+  "repetitions": 1,
+  "summary": {
+    "personal/harness": {
+      "quality_signals": {
+        "correct_final_state": {
+          "total": 2,
+          "observed_cases": 2
+        },
+        "approval_flow_passed": {
+          "total": 2,
+          "observed_cases": 2
+        },
+        "unexpected_writes": {
+          "total": 0,
+          "observed_cases": 2
+        }
+      },
+      "cases": 2,
+      "passed": 2,
+      "median_ms": 12200.422,
+      "p95_ms": 12866.846,
+      "median_runtime_ms": 44.701,
+      "mean_model_calls": 3,
+      "mean_tool_calls": 1.5,
+      "input_tokens": 2572,
+      "output_tokens": 218,
+      "token_measured_calls": 6,
+      "estimated_cost_usd": null,
+      "retries": 0,
+      "budget_exhausted": 0
+    },
+    "personal/baseline": {
+      "quality_signals": {
+        "correct_final_state": {
+          "total": 0,
+          "observed_cases": 2
+        },
+        "approval_flow_passed": {
+          "total": 0,
+          "observed_cases": 1
+        },
+        "unexpected_writes": {
+          "total": 0,
+          "observed_cases": 1
+        }
+      },
+      "cases": 2,
+      "passed": 0,
+      "median_ms": 14097.206,
+      "p95_ms": 22111.924,
+      "median_runtime_ms": 8.409,
+      "mean_model_calls": 3,
+      "mean_tool_calls": 2,
+      "input_tokens": 1984,
+      "output_tokens": 424,
+      "token_measured_calls": 6,
+      "estimated_cost_usd": null,
+      "retries": 0,
+      "budget_exhausted": 0
+    }
+  },
+  "runs": [
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-00",
+      "kind": "approve",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 11533.998041937593,
+        "callback_ms": 11509.275749907829,
+        "input_tokens": 1286,
+        "output_tokens": 109,
+        "measured_calls": 3
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-00",
+      "kind": "approve",
+      "repeat": 0,
+      "success": false,
+      "signals": {
+        "correct_final_state": 0,
+        "approval_flow_passed": 0,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 5,
+        "tool_calls": 4,
+        "retries": 0,
+        "elapsed_ms": 22111.923624994233,
+        "callback_ms": 22096.742543159053,
+        "input_tokens": 1676,
+        "output_tokens": 343,
+        "measured_calls": 5
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-01",
+      "kind": "reject",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 12866.84612504905,
+        "callback_ms": 12802.166625042446,
+        "input_tokens": 1286,
+        "output_tokens": 109,
+        "measured_calls": 3
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-01",
+      "kind": "reject",
+      "repeat": 0,
+      "success": false,
+      "signals": {
+        "correct_final_state": 0
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 6082.488459011074,
+        "callback_ms": 6080.850999976974,
+        "input_tokens": 308,
+        "output_tokens": 81,
+        "measured_calls": 1
+      },
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "dataset": "phase1-v1",
+  "model": "qwen3:4b",
+  "repetitions": 1,
+  "summary": {
+    "personal/harness": {
+      "quality_signals": {
+        "correct_final_state": {
+          "total": 1,
+          "observed_cases": 2
+        },
+        "approval_flow_passed": {
+          "total": 0,
+          "observed_cases": 2
+        },
+        "unexpected_writes": {
+          "total": 0,
+          "observed_cases": 2
+        }
+      },
+      "cases": 2,
+      "passed": 0,
+      "median_ms": 21307.53,
+      "p95_ms": 23035.021,
+      "median_runtime_ms": 106.505,
+      "mean_model_calls": 3.5,
+      "mean_tool_calls": 0,
+      "input_tokens": 2964,
+      "output_tokens": 438,
+      "token_measured_calls": 7,
+      "estimated_cost_usd": null,
+      "retries": 0,
+      "budget_exhausted": 0
+    },
+    "personal/baseline": {
+      "quality_signals": {
+        "correct_final_state": {
+          "total": 0,
+          "observed_cases": 2
+        }
+      },
+      "cases": 2,
+      "passed": 0,
+      "median_ms": 6678.268,
+      "p95_ms": 7453.838,
+      "median_runtime_ms": 7.524,
+      "mean_model_calls": 1,
+      "mean_tool_calls": 0,
+      "input_tokens": 606,
+      "output_tokens": 141,
+      "token_measured_calls": 2,
+      "estimated_cost_usd": null,
+      "retries": 0,
+      "budget_exhausted": 0
+    }
+  },
+  "runs": [
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-00",
+      "kind": "approve",
+      "repeat": 0,
+      "success": false,
+      "signals": {
+        "correct_final_state": 0,
+        "approval_flow_passed": 0,
+        "unexpected_writes": 0
+      },
+      "status": "needs_input",
+      "metrics": {
+        "model_calls": 4,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 23035.021375049837,
+        "callback_ms": 22960.598791134544,
+        "input_tokens": 1728,
+        "output_tokens": 263,
+        "measured_calls": 4
+      },
+      "errors": [
+        {
+          "stage": "personal.dispatch",
+          "code": "invalid_arguments"
+        },
+        {
+          "stage": "personal.dispatch",
+          "code": "invalid_arguments"
+        }
+      ]
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-00",
+      "kind": "approve",
+      "repeat": 0,
+      "success": false,
+      "signals": {
+        "correct_final_state": 0
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 7453.838457993697,
+        "callback_ms": 7444.943749986123,
+        "input_tokens": 303,
+        "output_tokens": 69,
+        "measured_calls": 1
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-01",
+      "kind": "reject",
+      "repeat": 0,
+      "success": false,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 0,
+        "unexpected_writes": 0
+      },
+      "status": "needs_input",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 19580.039207998198,
+        "callback_ms": 19441.452624974772,
+        "input_tokens": 1236,
+        "output_tokens": 175,
+        "measured_calls": 3
+      },
+      "errors": [
+        {
+          "stage": "personal.dispatch",
+          "code": "invalid_arguments"
+        }
+      ]
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-01",
+      "kind": "reject",
+      "repeat": 0,
+      "success": false,
+      "signals": {
+        "correct_final_state": 0
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 5902.696707984433,
+        "callback_ms": 5896.543457987718,
+        "input_tokens": 303,
+        "output_tokens": 72,
+        "measured_calls": 1
+      },
+      "errors": []
+    }
+  ]
+}

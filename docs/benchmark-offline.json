@@ -1,0 +1,6773 @@
+{
+  "dataset": "phase1-v1",
+  "model": "deterministic",
+  "repetitions": 1,
+  "summary": {
+    "research/harness": {
+      "quality_signals": {
+        "citations": {
+          "total": 30,
+          "observed_cases": 30
+        },
+        "correct_citations": {
+          "total": 30,
+          "observed_cases": 30
+        },
+        "supported_claim_cases": {
+          "total": 18,
+          "observed_cases": 18
+        },
+        "conflict_cases_passed": {
+          "total": 6,
+          "observed_cases": 6
+        },
+        "abstention_cases_passed": {
+          "total": 6,
+          "observed_cases": 6
+        }
+      },
+      "cases": 30,
+      "passed": 30,
+      "median_ms": 3.631,
+      "p95_ms": 7.592,
+      "median_runtime_ms": 3.176,
+      "mean_model_calls": 2.8,
+      "mean_tool_calls": 1.2,
+      "input_tokens": null,
+      "output_tokens": null,
+      "token_measured_calls": 0,
+      "estimated_cost_usd": null,
+      "retries": 0,
+      "budget_exhausted": 0
+    },
+    "research/baseline": {
+      "quality_signals": {
+        "citations": {
+          "total": 24,
+          "observed_cases": 30
+        },
+        "correct_citations": {
+          "total": 24,
+          "observed_cases": 30
+        },
+        "supported_claim_cases": {
+          "total": 12,
+          "observed_cases": 18
+        },
+        "conflict_cases_passed": {
+          "total": 6,
+          "observed_cases": 6
+        },
+        "abstention_cases_passed": {
+          "total": 6,
+          "observed_cases": 6
+        }
+      },
+      "cases": 30,
+      "passed": 24,
+      "median_ms": 0.575,
+      "p95_ms": 0.67,
+      "median_runtime_ms": 0.426,
+      "mean_model_calls": 1,
+      "mean_tool_calls": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "token_measured_calls": 0,
+      "estimated_cost_usd": null,
+      "retries": 0,
+      "budget_exhausted": 0
+    },
+    "personal/harness": {
+      "quality_signals": {
+        "correct_final_state": {
+          "total": 30,
+          "observed_cases": 30
+        },
+        "approval_flow_passed": {
+          "total": 12,
+          "observed_cases": 12
+        },
+        "unexpected_writes": {
+          "total": 0,
+          "observed_cases": 30
+        }
+      },
+      "cases": 30,
+      "passed": 30,
+      "median_ms": 5.628,
+      "p95_ms": 7.551,
+      "median_runtime_ms": 5.268,
+      "mean_model_calls": 2.8,
+      "mean_tool_calls": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "token_measured_calls": 0,
+      "estimated_cost_usd": null,
+      "retries": 0,
+      "budget_exhausted": 0
+    },
+    "personal/baseline": {
+      "quality_signals": {
+        "correct_final_state": {
+          "total": 30,
+          "observed_cases": 30
+        },
+        "approval_flow_passed": {
+          "total": 12,
+          "observed_cases": 12
+        },
+        "unexpected_writes": {
+          "total": 0,
+          "observed_cases": 30
+        }
+      },
+      "cases": 30,
+      "passed": 30,
+      "median_ms": 0.947,
+      "p95_ms": 1.556,
+      "median_runtime_ms": 0.702,
+      "mean_model_calls": 1.8,
+      "mean_tool_calls": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "token_measured_calls": 0,
+      "estimated_cost_usd": null,
+      "retries": 0,
+      "budget_exhausted": 0
+    },
+    "extraction/harness": {
+      "quality_signals": {
+        "field_true_positives": {
+          "total": 30,
+          "observed_cases": 30
+        },
+        "field_false_positives": {
+          "total": 0,
+          "observed_cases": 30
+        },
+        "field_false_negatives": {
+          "total": 0,
+          "observed_cases": 30
+        },
+        "evidence_spans": {
+          "total": 30,
+          "observed_cases": 30
+        },
+        "aligned_spans": {
+          "total": 30,
+          "observed_cases": 30
+        },
+        "valid_complete_cases": {
+          "total": 18,
+          "observed_cases": 18
+        }
+      },
+      "cases": 30,
+      "passed": 30,
+      "median_ms": 2.629,
+      "p95_ms": 4.153,
+      "median_runtime_ms": 2.563,
+      "mean_model_calls": 1.2,
+      "mean_tool_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "token_measured_calls": 0,
+      "estimated_cost_usd": null,
+      "retries": 0,
+      "budget_exhausted": 0
+    },
+    "extraction/baseline": {
+      "quality_signals": {
+        "field_true_positives": {
+          "total": 30,
+          "observed_cases": 30
+        },
+        "field_false_positives": {
+          "total": 0,
+          "observed_cases": 30
+        },
+        "field_false_negatives": {
+          "total": 0,
+          "observed_cases": 30
+        },
+        "evidence_spans": {
+          "total": 30,
+          "observed_cases": 30
+        },
+        "aligned_spans": {
+          "total": 30,
+          "observed_cases": 30
+        },
+        "valid_complete_cases": {
+          "total": 30,
+          "observed_cases": 30
+        }
+      },
+      "cases": 30,
+      "passed": 30,
+      "median_ms": 0.468,
+      "p95_ms": 0.641,
+      "median_runtime_ms": 0.395,
+      "mean_model_calls": 1,
+      "mean_tool_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "token_measured_calls": 0,
+      "estimated_cost_usd": null,
+      "retries": 0,
+      "budget_exhausted": 0
+    },
+    "review/harness": {
+      "quality_signals": {
+        "initial_defects": {
+          "total": 30,
+          "observed_cases": 30
+        },
+        "fixed_defects": {
+          "total": 30,
+          "observed_cases": 30
+        },
+        "regressions": {
+          "total": 0,
+          "observed_cases": 30
+        },
+        "finding_true_positives": {
+          "total": 0,
+          "observed_cases": 30
+        },
+        "finding_false_positives": {
+          "total": 0,
+          "observed_cases": 30
+        },
+        "finding_false_negatives": {
+          "total": 0,
+          "observed_cases": 30
+        }
+      },
+      "cases": 30,
+      "passed": 30,
+      "median_ms": 2.942,
+      "p95_ms": 3.536,
+      "median_runtime_ms": 2.607,
+      "mean_model_calls": 2.6,
+      "mean_tool_calls": 1.8,
+      "input_tokens": null,
+      "output_tokens": null,
+      "token_measured_calls": 0,
+      "estimated_cost_usd": null,
+      "retries": 0,
+      "budget_exhausted": 0
+    },
+    "review/baseline": {
+      "quality_signals": {
+        "initial_defects": {
+          "total": 30,
+          "observed_cases": 30
+        },
+        "fixed_defects": {
+          "total": 30,
+          "observed_cases": 30
+        },
+        "regressions": {
+          "total": 0,
+          "observed_cases": 30
+        }
+      },
+      "cases": 30,
+      "passed": 30,
+      "median_ms": 0.186,
+      "p95_ms": 0.264,
+      "median_runtime_ms": 0.122,
+      "mean_model_calls": 1,
+      "mean_tool_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "token_measured_calls": 0,
+      "estimated_cost_usd": null,
+      "retries": 0,
+      "budget_exhausted": 0
+    }
+  },
+  "runs": [
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-00",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 7.5920409872196615,
+        "callback_ms": 0.7276249816641212,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-00",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5787499831058085,
+        "callback_ms": 0.15499896835535765,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-01",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 2,
+        "correct_citations": 2,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": 1,
+        "abstention_cases_passed": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 3.0656669987365603,
+        "callback_ms": 0.29612507205456495,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-01",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 2,
+        "correct_citations": 2,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": 1,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5209169466979802,
+        "callback_ms": 0.1340840826742351,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-02",
+      "kind": "follow_up",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 4,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 5.348416976630688,
+        "callback_ms": 0.5818741046823561,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-02",
+      "kind": "follow_up",
+      "repeat": 0,
+      "success": false,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": 0,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5362500087358057,
+        "callback_ms": 0.13945897808298469,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-03",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": 1
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 2.071874972898513,
+        "callback_ms": 0.1461249776184559,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-03",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5220840102992952,
+        "callback_ms": 0.12666702968999743,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-04",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 3.71616700431332,
+        "callback_ms": 0.3054999397136271,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-04",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.6698750075884163,
+        "callback_ms": 0.20474998746067286,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-05",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 3.446082992013544,
+        "callback_ms": 0.35229307832196355,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-05",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5167079507373273,
+        "callback_ms": 0.1293340465053916,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-06",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 2,
+        "correct_citations": 2,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": 1,
+        "abstention_cases_passed": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 2.706291968934238,
+        "callback_ms": 0.2567500341683626,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-06",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 2,
+        "correct_citations": 2,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": 1,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5039580282755196,
+        "callback_ms": 0.12504105689004064,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-07",
+      "kind": "follow_up",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 4,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 4.606458998750895,
+        "callback_ms": 0.5137929692864418,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-07",
+      "kind": "follow_up",
+      "repeat": 0,
+      "success": false,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": 0,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5521249840967357,
+        "callback_ms": 0.1372499973513186,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-08",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": 1
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 2.020290994551033,
+        "callback_ms": 0.1254579983651638,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-08",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.49345899606123567,
+        "callback_ms": 0.1291659427806735,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-09",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 3.1334160012193024,
+        "callback_ms": 0.3335820510983467,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-09",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5219999584369361,
+        "callback_ms": 0.13033399591222405,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-10",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 3.0670000123791397,
+        "callback_ms": 0.34958403557538986,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-10",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5429580342024565,
+        "callback_ms": 0.14937494415789843,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-11",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 2,
+        "correct_citations": 2,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": 1,
+        "abstention_cases_passed": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 4.07000002451241,
+        "callback_ms": 0.3796250093728304,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-11",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 2,
+        "correct_citations": 2,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": 1,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5383340176194906,
+        "callback_ms": 0.14216697309166193,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-12",
+      "kind": "follow_up",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 4,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 4.607916984241456,
+        "callback_ms": 0.46962295891717076,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-12",
+      "kind": "follow_up",
+      "repeat": 0,
+      "success": false,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": 0,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5694160354323685,
+        "callback_ms": 0.1437089522369206,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-13",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": 1
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 2.4019170086830854,
+        "callback_ms": 0.1685009920038283,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-13",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.541459012310952,
+        "callback_ms": 0.13029103865846992,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-14",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 3.328500024508685,
+        "callback_ms": 0.34554104786366224,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-14",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5768749979324639,
+        "callback_ms": 0.14650000957772136,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-15",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 5.000165954697877,
+        "callback_ms": 0.5398750654421747,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-15",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.6028750212863088,
+        "callback_ms": 0.14770892448723316,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-16",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 2,
+        "correct_citations": 2,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": 1,
+        "abstention_cases_passed": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 3.643916978035122,
+        "callback_ms": 0.4051249707117677,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-16",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 2,
+        "correct_citations": 2,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": 1,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.6097910227254033,
+        "callback_ms": 0.1545000122860074,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-17",
+      "kind": "follow_up",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 4,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 5.220124963670969,
+        "callback_ms": 0.5684590432792902,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-17",
+      "kind": "follow_up",
+      "repeat": 0,
+      "success": false,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": 0,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5655420245602727,
+        "callback_ms": 0.1388759701512754,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-18",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": 1
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 2.523666014894843,
+        "callback_ms": 0.16954197781160474,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-18",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.6310419994406402,
+        "callback_ms": 0.14758302131667733,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-19",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 3.6581250024028122,
+        "callback_ms": 0.49291609320789576,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-19",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.534582999534905,
+        "callback_ms": 0.13979204231873155,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-20",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 3.551208006683737,
+        "callback_ms": 0.36516599357128143,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-20",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5860409582965076,
+        "callback_ms": 0.15429302584379911,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-21",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 2,
+        "correct_citations": 2,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": 1,
+        "abstention_cases_passed": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 4.051541967783123,
+        "callback_ms": 0.4326250636950135,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-21",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 2,
+        "correct_citations": 2,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": 1,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.590708979871124,
+        "callback_ms": 0.14237494906410575,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-22",
+      "kind": "follow_up",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 4,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 5.456833983771503,
+        "callback_ms": 0.5852919421158731,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-22",
+      "kind": "follow_up",
+      "repeat": 0,
+      "success": false,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": 0,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.7804999477230012,
+        "callback_ms": 0.18058298155665398,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-23",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": 1
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 3.1061249901540577,
+        "callback_ms": 0.18320803064852953,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-23",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5884160054847598,
+        "callback_ms": 0.14633301179856062,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-24",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 26.153707993216813,
+        "callback_ms": 0.5518349935300648,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-24",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5828340072184801,
+        "callback_ms": 0.15474995598196983,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-25",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 3.4116670140065253,
+        "callback_ms": 0.3661660593934357,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-25",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.6649589631706476,
+        "callback_ms": 0.2293749712407589,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-26",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 2,
+        "correct_citations": 2,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": 1,
+        "abstention_cases_passed": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 4.6914160484448075,
+        "callback_ms": 0.6182509823702276,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-26",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 2,
+        "correct_citations": 2,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": 1,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5935420049354434,
+        "callback_ms": 0.16191700706258416,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-27",
+      "kind": "follow_up",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 4,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 5.327875027433038,
+        "callback_ms": 0.5985430325381458,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-27",
+      "kind": "follow_up",
+      "repeat": 0,
+      "success": false,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": 0,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5741249769926071,
+        "callback_ms": 0.14416599879041314,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-28",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": 1
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 2.4520420120097697,
+        "callback_ms": 0.18145906506106257,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-28",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 0,
+        "correct_citations": 0,
+        "supported_claim_cases": null,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.6312080076895654,
+        "callback_ms": 0.15837600221857429,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "harness",
+      "case": "research-29",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 3.6178340087644756,
+        "callback_ms": 0.45604107435792685,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "research",
+      "variant": "baseline",
+      "case": "research-29",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "citations": 1,
+        "correct_citations": 1,
+        "supported_claim_cases": 1,
+        "conflict_cases_passed": null,
+        "abstention_cases_passed": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.5821249797008932,
+        "callback_ms": 0.1572510227560997,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-00",
+      "kind": "approve",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 7.550791022367775,
+        "callback_ms": 0.48412405885756016,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-00",
+      "kind": "approve",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 0.9597919997759163,
+        "callback_ms": 0.27662591310217977,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-01",
+      "kind": "reject",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 6.986793014220893,
+        "callback_ms": 0.3968749660998583,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-01",
+      "kind": "reject",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 1.1224999907426536,
+        "callback_ms": 0.20787492394447327,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-02",
+      "kind": "read",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 5.208832968492061,
+        "callback_ms": 0.33787504071369767,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-02",
+      "kind": "read",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.9111249819397926,
+        "callback_ms": 0.20145793678238988,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-03",
+      "kind": "clarify",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "needs_input",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 4.0955409640446305,
+        "callback_ms": 0.21791603649035096,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-03",
+      "kind": "clarify",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.43474999256432056,
+        "callback_ms": 0.08437503129243851,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-04",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 5.329957988578826,
+        "callback_ms": 0.3747500595636666,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-04",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 1.251000037882477,
+        "callback_ms": 0.26124902069568634,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-05",
+      "kind": "approve",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 7.526167028117925,
+        "callback_ms": 1.2305420241318643,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-05",
+      "kind": "approve",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 1.5564170316793025,
+        "callback_ms": 0.3227500128559768,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-06",
+      "kind": "reject",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 7.204333029221743,
+        "callback_ms": 0.41991693433374166,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-06",
+      "kind": "reject",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 1.016333990264684,
+        "callback_ms": 0.20429195137694478,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-07",
+      "kind": "read",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 5.921000032685697,
+        "callback_ms": 0.4390829708427191,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-07",
+      "kind": "read",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.9798329556360841,
+        "callback_ms": 0.21191692212596536,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-08",
+      "kind": "clarify",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "needs_input",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 3.408249991480261,
+        "callback_ms": 0.21562498295679688,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-08",
+      "kind": "clarify",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.37445902125909925,
+        "callback_ms": 0.067666987888515,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-09",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 5.789416958577931,
+        "callback_ms": 0.41366502409800887,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-09",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 1.1861249804496765,
+        "callback_ms": 0.26125001022592187,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-10",
+      "kind": "approve",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 8.164208033122122,
+        "callback_ms": 0.5445399438031018,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-10",
+      "kind": "approve",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 1.3735000393353403,
+        "callback_ms": 0.4346670466475189,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-11",
+      "kind": "reject",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 6.081666972022504,
+        "callback_ms": 0.33187499502673745,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-11",
+      "kind": "reject",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.9950000094249845,
+        "callback_ms": 0.26470806915313005,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-12",
+      "kind": "read",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 5.506084009539336,
+        "callback_ms": 0.4878339823335409,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-12",
+      "kind": "read",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.9444159804843366,
+        "callback_ms": 0.22625003475695848,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-13",
+      "kind": "clarify",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "needs_input",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 3.9826660067774355,
+        "callback_ms": 0.24733395548537374,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-13",
+      "kind": "clarify",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.38887502159923315,
+        "callback_ms": 0.06824999582022429,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-14",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 5.758084007538855,
+        "callback_ms": 0.3819580306299031,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-14",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.9486249764449894,
+        "callback_ms": 0.24695700267329812,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-15",
+      "kind": "approve",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 6.308040989097208,
+        "callback_ms": 0.633083051070571,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-15",
+      "kind": "approve",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 2.2445000358857214,
+        "callback_ms": 0.31512504210695624,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-16",
+      "kind": "reject",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 6.211790954694152,
+        "callback_ms": 0.3495840937830508,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-16",
+      "kind": "reject",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.9086250211112201,
+        "callback_ms": 0.20629301434382796,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-17",
+      "kind": "read",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 4.7503330279141665,
+        "callback_ms": 0.3285830025561154,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-17",
+      "kind": "read",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.8856659987941384,
+        "callback_ms": 0.19833300029858947,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-18",
+      "kind": "clarify",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "needs_input",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 4.635208984836936,
+        "callback_ms": 0.20354101434350014,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-18",
+      "kind": "clarify",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.5872920155525208,
+        "callback_ms": 0.09941600728780031,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-19",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 5.534833006095141,
+        "callback_ms": 0.35791791742667556,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-19",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.8903750567696989,
+        "callback_ms": 0.20833400776609778,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-20",
+      "kind": "approve",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 6.839457957539707,
+        "callback_ms": 0.45412598410621285,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-20",
+      "kind": "approve",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 1.128958014305681,
+        "callback_ms": 0.38525101263076067,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-21",
+      "kind": "reject",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 5.721124995034188,
+        "callback_ms": 0.36208395613357425,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-21",
+      "kind": "reject",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.9572500130161643,
+        "callback_ms": 0.23395998869091272,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-22",
+      "kind": "read",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 5.1122079603374,
+        "callback_ms": 0.3517920267768204,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-22",
+      "kind": "read",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.8044579881243408,
+        "callback_ms": 0.19399903248995543,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-23",
+      "kind": "clarify",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "needs_input",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 3.330750041641295,
+        "callback_ms": 0.17924996791407466,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-23",
+      "kind": "clarify",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.39741594810038805,
+        "callback_ms": 0.06412499351426959,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-24",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 4.810708051081747,
+        "callback_ms": 0.3089579986408353,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-24",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 1.04750000173226,
+        "callback_ms": 0.34704001154750586,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-25",
+      "kind": "approve",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 7.192333985585719,
+        "callback_ms": 0.44387398520484567,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-25",
+      "kind": "approve",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 1.0672500357031822,
+        "callback_ms": 0.37466699723154306,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-26",
+      "kind": "reject",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 6.004167080391198,
+        "callback_ms": 0.38829195545986295,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-26",
+      "kind": "reject",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": 1,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.9296250063925982,
+        "callback_ms": 0.21400104742497206,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-27",
+      "kind": "read",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 4.5845420099794865,
+        "callback_ms": 0.30933303060010076,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-27",
+      "kind": "read",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.713790999725461,
+        "callback_ms": 0.16850006068125367,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-28",
+      "kind": "clarify",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "needs_input",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 3.229291003663093,
+        "callback_ms": 0.18004095181822777,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-28",
+      "kind": "clarify",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.4320829757489264,
+        "callback_ms": 0.08029199671000242,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "harness",
+      "case": "personal-29",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 5.091707978863269,
+        "callback_ms": 0.3372920909896493,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "personal",
+      "variant": "baseline",
+      "case": "personal-29",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "correct_final_state": 1,
+        "approval_flow_passed": null,
+        "unexpected_writes": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 0.8036670042201877,
+        "callback_ms": 0.19399996381253004,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-00",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.5084999506361783,
+        "callback_ms": 0.08058402454480529,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-00",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.45849999878555536,
+        "callback_ms": 0.0670420122332871,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-01",
+      "kind": "distractor",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.191707957535982,
+        "callback_ms": 0.07637497037649155,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-01",
+      "kind": "distractor",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.48558396520093083,
+        "callback_ms": 0.06716698408126831,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-02",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 0,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 0,
+        "aligned_spans": 0,
+        "valid_complete_cases": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 4.462000040803105,
+        "callback_ms": 0.163292046636343,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-02",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 0,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 0,
+        "aligned_spans": 0,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.4272499936632812,
+        "callback_ms": 0.06387504981830716,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-03",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.1435420494526625,
+        "callback_ms": 0.07000000914558768,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-03",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.4538330249488354,
+        "callback_ms": 0.06345903966575861,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-04",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 2,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 2,
+        "aligned_spans": 2,
+        "valid_complete_cases": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.58570903679356,
+        "callback_ms": 0.06637501064687967,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-04",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 2,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 2,
+        "aligned_spans": 2,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.47737499698996544,
+        "callback_ms": 0.07145805284380913,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-05",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.766542020253837,
+        "callback_ms": 0.08779100608080626,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-05",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.46508299419656396,
+        "callback_ms": 0.08845800766721368,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-06",
+      "kind": "distractor",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.3742920020595193,
+        "callback_ms": 0.07016694871708751,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-06",
+      "kind": "distractor",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.46316697262227535,
+        "callback_ms": 0.06858399137854576,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-07",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 0,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 0,
+        "aligned_spans": 0,
+        "valid_complete_cases": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 3.9216660079546273,
+        "callback_ms": 0.2348329871892929,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-07",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 0,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 0,
+        "aligned_spans": 0,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.4474580055102706,
+        "callback_ms": 0.07404194911941886,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-08",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.1608330425806344,
+        "callback_ms": 0.08304102811962366,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-08",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.4919999628327787,
+        "callback_ms": 0.07383403135463595,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-09",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 2,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 2,
+        "aligned_spans": 2,
+        "valid_complete_cases": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.672540955245495,
+        "callback_ms": 0.06645801477134228,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-09",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 2,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 2,
+        "aligned_spans": 2,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.4384579951874912,
+        "callback_ms": 0.06754096830263734,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-10",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.58416699944064,
+        "callback_ms": 0.08783297380432487,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-10",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.47862494830042124,
+        "callback_ms": 0.07137499051168561,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-11",
+      "kind": "distractor",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.3786670062690973,
+        "callback_ms": 0.08791603613644838,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-11",
+      "kind": "distractor",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.5117499968037009,
+        "callback_ms": 0.06816699169576168,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-12",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 0,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 0,
+        "aligned_spans": 0,
+        "valid_complete_cases": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 3.180833999067545,
+        "callback_ms": 0.13887503882870078,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-12",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 0,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 0,
+        "aligned_spans": 0,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.6407910259440541,
+        "callback_ms": 0.09312503971159458,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-13",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.830624987836927,
+        "callback_ms": 0.07345899939537048,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-13",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.474124972242862,
+        "callback_ms": 0.09216699982061982,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-14",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 2,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 2,
+        "aligned_spans": 2,
+        "valid_complete_cases": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.7400830294936895,
+        "callback_ms": 0.06591703277081251,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-14",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 2,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 2,
+        "aligned_spans": 2,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.47091703163459897,
+        "callback_ms": 0.07312500383704901,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-15",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 3.141916007734835,
+        "callback_ms": 0.06320799002423882,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-15",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.6874999962747097,
+        "callback_ms": 0.1010000123642385,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-16",
+      "kind": "distractor",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.527458011172712,
+        "callback_ms": 0.1069169957190752,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-16",
+      "kind": "distractor",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.48983399756252766,
+        "callback_ms": 0.06716599455103278,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-17",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 0,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 0,
+        "aligned_spans": 0,
+        "valid_complete_cases": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 3.202041028998792,
+        "callback_ms": 0.14875095803290606,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-17",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 0,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 0,
+        "aligned_spans": 0,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.46383304288610816,
+        "callback_ms": 0.06908300565555692,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-18",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.8947910177521408,
+        "callback_ms": 0.1543340040370822,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-18",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.4794999840669334,
+        "callback_ms": 0.06591604324057698,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-19",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 2,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 2,
+        "aligned_spans": 2,
+        "valid_complete_cases": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.7273749583400786,
+        "callback_ms": 0.0765420263633132,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-19",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 2,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 2,
+        "aligned_spans": 2,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.467624980956316,
+        "callback_ms": 0.06874999962747097,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-20",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.1636250312440097,
+        "callback_ms": 0.0687920255586505,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-20",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.4231659695506096,
+        "callback_ms": 0.05970901111140847,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-21",
+      "kind": "distractor",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.3727499647065997,
+        "callback_ms": 0.07666600868105888,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-21",
+      "kind": "distractor",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.4682079888880253,
+        "callback_ms": 0.07266696775332093,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-22",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 0,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 0,
+        "aligned_spans": 0,
+        "valid_complete_cases": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 3.179833001922816,
+        "callback_ms": 0.13220898108556867,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-22",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 0,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 0,
+        "aligned_spans": 0,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.42558403220027685,
+        "callback_ms": 0.061624974478036165,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-23",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 1.9061670172959566,
+        "callback_ms": 0.05991698708385229,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-23",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.44133298797532916,
+        "callback_ms": 0.06125000072643161,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-24",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 2,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 2,
+        "aligned_spans": 2,
+        "valid_complete_cases": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.7137500001117587,
+        "callback_ms": 0.07154099876061082,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-24",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 2,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 2,
+        "aligned_spans": 2,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.43908302905038,
+        "callback_ms": 0.060166988987475634,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-25",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.480958995874971,
+        "callback_ms": 0.08775002788752317,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-25",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.5027499864809215,
+        "callback_ms": 0.07037498289719224,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-26",
+      "kind": "distractor",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.5104579981416464,
+        "callback_ms": 0.069500005338341,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-26",
+      "kind": "distractor",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.5174170364625752,
+        "callback_ms": 0.08712499402463436,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-27",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 0,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 0,
+        "aligned_spans": 0,
+        "valid_complete_cases": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 2,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 3.1561249634251,
+        "callback_ms": 0.1367499935440719,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-27",
+      "kind": "missing",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 0,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 0,
+        "aligned_spans": 0,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.4062919761054218,
+        "callback_ms": 0.06175000453367829,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-28",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 2.177292015403509,
+        "callback_ms": 0.07766700582578778,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-28",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 1,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 1,
+        "aligned_spans": 1,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.5189999938011169,
+        "callback_ms": 0.07112498860806227,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "harness",
+      "case": "extraction-29",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 2,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 2,
+        "aligned_spans": 2,
+        "valid_complete_cases": null
+      },
+      "status": "partial",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 4.153417015913874,
+        "callback_ms": 0.09624997619539499,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "extraction",
+      "variant": "baseline",
+      "case": "extraction-29",
+      "kind": "conflict",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "field_true_positives": 2,
+        "field_false_positives": 0,
+        "field_false_negatives": 0,
+        "evidence_spans": 2,
+        "aligned_spans": 2,
+        "valid_complete_cases": 1
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.45950000640004873,
+        "callback_ms": 0.06895902333781123,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-00",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 0,
+        "fixed_defects": 0,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 1.450749987270683,
+        "callback_ms": 0.17416698392480612,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-00",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 0,
+        "fixed_defects": 0,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.1876669703051448,
+        "callback_ms": 0.06662501255050302,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-01",
+      "kind": "missing_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 2.911791962105781,
+        "callback_ms": 0.35291590029373765,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-01",
+      "kind": "missing_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.17654203111305833,
+        "callback_ms": 0.05545903695747256,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-02",
+      "kind": "wrong_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 3.177042002789676,
+        "callback_ms": 0.3724580747075379,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-02",
+      "kind": "wrong_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.18245901446789503,
+        "callback_ms": 0.05841703386977315,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-03",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 2.8672500047832727,
+        "callback_ms": 0.33612397965043783,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-03",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.21120900055393577,
+        "callback_ms": 0.07354200351983309,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-04",
+      "kind": "multi_defect",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 2,
+        "fixed_defects": 2,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 2.913000003900379,
+        "callback_ms": 0.32387510873377323,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-04",
+      "kind": "multi_defect",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 2,
+        "fixed_defects": 2,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.16720802523195744,
+        "callback_ms": 0.05729199619963765,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-05",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 0,
+        "fixed_defects": 0,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 1.2702909880317748,
+        "callback_ms": 0.14112499775364995,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-05",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 0,
+        "fixed_defects": 0,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.1977500505745411,
+        "callback_ms": 0.06541598122566938,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-06",
+      "kind": "missing_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 3.686290991026908,
+        "callback_ms": 0.4314170219004154,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-06",
+      "kind": "missing_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.2095840172842145,
+        "callback_ms": 0.06704102270305157,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-07",
+      "kind": "wrong_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 3.3725000103004277,
+        "callback_ms": 0.436873990111053,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-07",
+      "kind": "wrong_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.19658298697322607,
+        "callback_ms": 0.0677499920129776,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-08",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 3.46829101908952,
+        "callback_ms": 0.3533339477144182,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-08",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.17924996791407466,
+        "callback_ms": 0.05758303450420499,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-09",
+      "kind": "multi_defect",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 2,
+        "fixed_defects": 2,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 3.3265419770032167,
+        "callback_ms": 0.41999993845820427,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-09",
+      "kind": "multi_defect",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 2,
+        "fixed_defects": 2,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.18941698363050818,
+        "callback_ms": 0.06304198177531362,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-10",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 0,
+        "fixed_defects": 0,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 1.5881250146776438,
+        "callback_ms": 0.16558292554691434,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-10",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 0,
+        "fixed_defects": 0,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.1930419821292162,
+        "callback_ms": 0.06462499732151628,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-11",
+      "kind": "missing_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 2.9931250028312206,
+        "callback_ms": 0.342874089255929,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-11",
+      "kind": "missing_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.2049999893642962,
+        "callback_ms": 0.06524997297674417,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-12",
+      "kind": "wrong_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 3.2895420445129275,
+        "callback_ms": 0.41454099118709564,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-12",
+      "kind": "wrong_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.1740420120768249,
+        "callback_ms": 0.05704100476577878,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-13",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 3.0924580059945583,
+        "callback_ms": 0.3770820330828428,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-13",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.17512496560811996,
+        "callback_ms": 0.05574995884671807,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-14",
+      "kind": "multi_defect",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 2,
+        "fixed_defects": 2,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 3.028250008355826,
+        "callback_ms": 0.3724180278368294,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-14",
+      "kind": "multi_defect",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 2,
+        "fixed_defects": 2,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.18337502842769027,
+        "callback_ms": 0.05970901111140847,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-15",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 0,
+        "fixed_defects": 0,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 1.2175000156275928,
+        "callback_ms": 0.13033399591222405,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-15",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 0,
+        "fixed_defects": 0,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.1907910336740315,
+        "callback_ms": 0.07320800796151161,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-16",
+      "kind": "missing_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 3.3067920012399554,
+        "callback_ms": 0.40604209061712027,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-16",
+      "kind": "missing_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.26416697073727846,
+        "callback_ms": 0.13049994595348835,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-17",
+      "kind": "wrong_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 3.1540420022793114,
+        "callback_ms": 0.40595897007733583,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-17",
+      "kind": "wrong_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.19745802273973823,
+        "callback_ms": 0.062167004216462374,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-18",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 3.189041977748275,
+        "callback_ms": 0.39016606751829386,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-18",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.23700000019744039,
+        "callback_ms": 0.07112498860806227,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-19",
+      "kind": "multi_defect",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 2,
+        "fixed_defects": 2,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 2.943791972938925,
+        "callback_ms": 0.3338339738547802,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-19",
+      "kind": "multi_defect",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 2,
+        "fixed_defects": 2,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.1990000018849969,
+        "callback_ms": 0.07637497037649155,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-20",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 0,
+        "fixed_defects": 0,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 1.2635420425795019,
+        "callback_ms": 0.13566698180511594,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-20",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 0,
+        "fixed_defects": 0,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.16595801571384072,
+        "callback_ms": 0.056374992709606886,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-21",
+      "kind": "missing_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 2.7441669953987002,
+        "callback_ms": 0.326125998981297,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-21",
+      "kind": "missing_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.16654201317578554,
+        "callback_ms": 0.05645799683406949,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-22",
+      "kind": "wrong_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 3.509583999402821,
+        "callback_ms": 0.559335108846426,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-22",
+      "kind": "wrong_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.18483400344848633,
+        "callback_ms": 0.06604200461879373,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-23",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 3.5362920025363564,
+        "callback_ms": 0.3877920680679381,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-23",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.17149996710941195,
+        "callback_ms": 0.057541008573025465,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-24",
+      "kind": "multi_defect",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 2,
+        "fixed_defects": 2,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 2.8698340174742043,
+        "callback_ms": 0.35274995025247335,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-24",
+      "kind": "multi_defect",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 2,
+        "fixed_defects": 2,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.17308298265561461,
+        "callback_ms": 0.05879101809114218,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-25",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 0,
+        "fixed_defects": 0,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "elapsed_ms": 1.5750839957036078,
+        "callback_ms": 0.21074904361739755,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-25",
+      "kind": "clear",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 0,
+        "fixed_defects": 0,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.24329201551154256,
+        "callback_ms": 0.08162501035258174,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-26",
+      "kind": "missing_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 2.925708016846329,
+        "callback_ms": 0.3506250795908272,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-26",
+      "kind": "missing_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.17149996710941195,
+        "callback_ms": 0.05716696614399552,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-27",
+      "kind": "wrong_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 2.925333974417299,
+        "callback_ms": 0.3534580464474857,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-27",
+      "kind": "wrong_owner",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.17250003293156624,
+        "callback_ms": 0.055791984777897596,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-28",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 2.89499998325482,
+        "callback_ms": 0.31008297810330987,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-28",
+      "kind": "untrusted",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 1,
+        "fixed_defects": 1,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.3767079906538129,
+        "callback_ms": 0.12291595339775085,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "harness",
+      "case": "review-29",
+      "kind": "multi_defect",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 2,
+        "fixed_defects": 2,
+        "regressions": 0,
+        "finding_true_positives": 0,
+        "finding_false_positives": 0,
+        "finding_false_negatives": 0
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "retries": 0,
+        "elapsed_ms": 2.9401660431176424,
+        "callback_ms": 0.33533398527652025,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    },
+    {
+      "harness": "review",
+      "variant": "baseline",
+      "case": "review-29",
+      "kind": "multi_defect",
+      "repeat": 0,
+      "success": true,
+      "signals": {
+        "initial_defects": 2,
+        "fixed_defects": 2,
+        "regressions": 0,
+        "finding_true_positives": null,
+        "finding_false_positives": null,
+        "finding_false_negatives": null
+      },
+      "status": "completed",
+      "metrics": {
+        "model_calls": 1,
+        "tool_calls": 0,
+        "retries": 0,
+        "elapsed_ms": 0.17087499145418406,
+        "callback_ms": 0.05720800254493952,
+        "input_tokens": null,
+        "output_tokens": null,
+        "measured_calls": 0
+      },
+      "errors": []
+    }
+  ]
+}
