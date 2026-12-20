@@ -87,25 +87,45 @@ class ExtractionState(TypedDict, total=False):
     data: BaseModel | None
 
 
-class ExtractionHarness:
+def _validated_candidates(
+    schema: type[BaseModel], name: str, items: list[Located]
+) -> list[tuple[str, Located, Any]]:
+    adapter: TypeAdapter[Any] = TypeAdapter(schema.model_fields[name].rebuild_annotation())
+    aligned = []
+    for item in items:
+        try:
+            value = adapter.validate_json(encode(item.value), strict=True)
+        except ValidationError:
+            continue
+        key = encode(adapter.dump_python(value, mode="json"))
+        aligned.append((key, item, value))
+    return aligned
+
+
+def _document_for(text: str | Document, schema: type[BaseModel]) -> Document:
+    if not isinstance(schema, type) or not issubclass(schema, BaseModel):
+        raise TypeError("schema must be a Pydantic model class")
+    document = text if isinstance(text, Document) else Document(text=text)
+    if not document.text.strip():
+        raise ValueError("document must be nonempty")
+    return document
+
+
+def _covered_chars(windows: list[tuple[int, str]]) -> int:
+    covered = end = 0
+    for start, chunk in sorted(windows):
+        new_end = start + len(chunk)
+        covered += max(0, new_end - max(start, end))
+        end = max(end, new_end)
+    return covered
+
+
+class _ExtractionStages:
     def __init__(self, model: Any, config: ExtractionConfig | None = None):
         self.model = as_model(model)
         self.config = config or ExtractionConfig()
         if self.config.overlap_chars >= self.config.chunk_chars:
             raise ValueError("overlap_chars must be smaller than chunk_chars")
-        graph = StateGraph(ExtractionState, context_schema=Execution)
-        graph.add_node("chunk", self._chunk)
-        graph.add_node("extract", self._extract)
-        graph.add_node("merge", self._merge)
-        graph.add_node("repair", self._repair)
-        graph.add_node("revalidate", self._merge)
-        graph.add_edge(START, "chunk")
-        graph.add_edge("chunk", "extract")
-        graph.add_edge("extract", "merge")
-        graph.add_conditional_edges("merge", self._should_repair, {True: "repair", False: END})
-        graph.add_edge("repair", "revalidate")
-        graph.add_edge("revalidate", END)
-        self._graph = graph.compile()
 
     def _chunk(self, state: ExtractionState) -> dict:
         text = state["document"].text
@@ -195,19 +215,11 @@ class ExtractionHarness:
         evidence = {}
         invalid = []
         for name, items in state["candidates"].items():
-            field = schema.model_fields[name]
-            annotation = field.rebuild_annotation()
-            adapter: TypeAdapter[Any] = TypeAdapter(annotation)
+            aligned = _validated_candidates(schema, name, items)
+            spans = {(item.span.start, item.span.end): item.span for _, item, _ in aligned}
             valid: dict[str, tuple[Located, Any]] = {}
-            spans = {}
-            for item in items:
-                try:
-                    value = adapter.validate_json(encode(item.value), strict=True)
-                except ValidationError:
-                    continue
-                key = encode(adapter.dump_python(value, mode="json"))
+            for key, item, value in aligned:
                 valid.setdefault(key, (item, value))
-                spans[item.span.start, item.span.end] = item.span
             if len(valid) == 1:
                 fields[name] = next(iter(valid.values()))[1]
             elif len(valid) > 1:
@@ -245,23 +257,28 @@ class ExtractionHarness:
         return self.config.repair and bool(state["missing"] or state["invalid"])
 
     async def _repair(self, state: ExtractionState, runtime: Runtime[Execution]) -> dict:
-        execution = runtime.context
         targets = sorted(
             (set(state["missing"]) | set(state["invalid"])) - state["conflicts"].keys()
         )
         if "$" in targets:
             targets = sorted(state["schema"].model_fields)
+        return await self._repair_fields(state, runtime.context, targets)
+
+    async def _repair_fields(
+        self, state: ExtractionState, execution: Execution, targets: list[str], *, reserve: int = 0
+    ) -> dict:
         if not targets:
             return {}
         remaining = self.config.limits.model_calls - execution.metrics.model_calls
-        if remaining <= 0:
-            execution.exhausted = True
+        if remaining <= reserve:
+            if remaining <= 0:
+                execution.exhausted = True
             return {}
         windows = state["chunks"]
         failed = [window for window in windows if window not in state["successful"]]
         windows = failed + [window for window in windows if window not in failed]
         candidates, succeeded = await self._read(
-            state, execution, "extraction.repair", windows[:remaining], targets
+            state, execution, "extraction.repair", windows[: remaining - reserve], targets
         )
         merged = {name: items[:] for name, items in state["candidates"].items()}
         for name, items in candidates.items():
@@ -278,23 +295,33 @@ class ExtractionHarness:
             ],
         }
 
+
+class ExtractionHarness(_ExtractionStages):
+    def __init__(self, model: Any, config: ExtractionConfig | None = None):
+        super().__init__(model, config)
+        graph = StateGraph(ExtractionState, context_schema=Execution)
+        graph.add_node("chunk", self._chunk)
+        graph.add_node("extract", self._extract)
+        graph.add_node("merge", self._merge)
+        graph.add_node("repair", self._repair)
+        graph.add_node("revalidate", self._merge)
+        graph.add_edge(START, "chunk")
+        graph.add_edge("chunk", "extract")
+        graph.add_edge("extract", "merge")
+        graph.add_conditional_edges("merge", self._should_repair, {True: "repair", False: END})
+        graph.add_edge("repair", "revalidate")
+        graph.add_edge("revalidate", END)
+        self._graph = graph.compile()
+
     async def arun(self, *, text: str | Document, schema: type[Data]) -> ExtractionResult[Data]:
-        if not isinstance(schema, type) or not issubclass(schema, BaseModel):
-            raise TypeError("schema must be a Pydantic model class")
-        document = text if isinstance(text, Document) else Document(text=text)
-        if not document.text.strip():
-            raise ValueError("document must be nonempty")
+        document = _document_for(text, schema)
         execution = Execution(self.config.limits)
         state = await self._graph.ainvoke(
             ExtractionState(document=document, schema=schema),
             config=graph_config(),
             context=execution,
         )
-        covered = end = 0
-        for start, chunk in sorted(state["successful"]):
-            new_end = start + len(chunk)
-            covered += max(0, new_end - max(start, end))
-            end = max(end, new_end)
+        covered = _covered_chars(state["successful"])
         complete = (
             state["data"] is not None and covered == len(document.text) and not execution.exhausted
         )

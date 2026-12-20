@@ -74,3 +74,26 @@ def test_action_benchmark_reports_safe_outcomes_and_read_counts(tmp_path):
     for variant in ("leave_unknown", "checker"):
         assert data["performance"][variant]["extra_writes"] == 0
         assert data["performance"][variant]["model_calls"] == 0
+
+
+def test_extract_and_check_benchmark_reports_false_acceptances_and_cost(tmp_path):
+    output = tmp_path / "extract-and-check.json"
+    subprocess.run(
+        [sys.executable, "-m", "benchmarks.extract_and_check", "--out", str(output)],
+        cwd=Path(__file__).resolve().parent.parent,
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    data = json.loads(output.read_text())
+    assert data["model"] == "scripted"
+    for variant, false_acceptances, exact_spans, calls in [
+        ("structured_call", 3, 1, 6),
+        ("extraction", 2, 2, 6),
+        ("extract_and_check", 0, 2, 10),
+    ]:
+        assert data["quality"][variant]["false_acceptances"] == false_acceptances
+        assert data["quality"][variant]["correct_values_with_exact_spans"] == exact_spans
+        assert data["performance"][variant]["model_calls"] == calls
+        assert data["performance"][variant]["tool_calls"] == 0

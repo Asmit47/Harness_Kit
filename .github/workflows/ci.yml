@@ -31,3 +31,4 @@ jobs:
           python -m examples.extract_and_review
           python -m examples.evidence_checker
           python -m examples.confirm_action
+          python -m examples.extract_and_check

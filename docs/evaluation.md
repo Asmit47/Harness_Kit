@@ -1,8 +1,9 @@
 # Phase 1 evaluation
 
-Phase 2 component benchmarks and runnable demos are in the
-[evidence checker report](components/evidence/README.md#offline-evaluation) and
-the [action confirmation report](components/action/README.md#offline-evaluation).
+See the Phase 2 reports for [evidence checking](components/evidence/README.md#offline-evaluation),
+[action confirmation](components/action/README.md#offline-evaluation) and
+[extract and check](components/extract_and_check/README.md#offline-evaluation)
+for component benchmarks and runnable demos.
 
 ## Reproduce
 

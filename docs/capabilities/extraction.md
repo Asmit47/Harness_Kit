@@ -21,6 +21,11 @@ record split beyond the overlap may require preprocessing. OCR and file decoding
 are host responsibilities. An exact quote verifies alignment with the supplied
 text. It cannot guarantee semantic support for a normalized value.
 
+Use [extract and check](../components/extract_and_check/README.md) when a
+separate model pass should verify whether an exact span supports the proposed
+field value. The component shares the Extraction harness stages and adds
+verification and a bounded repair path.
+
 [Architecture rationale](../research/decisions.md#extraction) ·
 [Baseline and measurements](../evaluation.md) · [Local example](../../examples/extract_and_review.py)
 

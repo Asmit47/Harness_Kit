@@ -18,6 +18,12 @@ from .evidence import (
     check_evidence,
     evidence_node,
 )
+from .extract import (
+    ExtractAndCheckResult,
+    FieldEvidenceDecision,
+    aextract_and_check,
+    extract_and_check,
+)
 
 __all__ = [
     "ActionConfirmation",
@@ -34,4 +40,8 @@ __all__ = [
     "acheck_evidence",
     "check_evidence",
     "evidence_node",
+    "ExtractAndCheckResult",
+    "FieldEvidenceDecision",
+    "aextract_and_check",
+    "extract_and_check",
 ]
