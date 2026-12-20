@@ -12,6 +12,10 @@ assess entailment and relevance. One optional repair removes or corrects
 unsupported material. Results include source excerpts, verified claims, conflicts,
 gaps, and execution metrics. Conflicts and unresolved gaps produce partial results.
 
+Research shares exact-reference checks and the entailment instruction with the
+[standalone evidence checker](../components/evidence/README.md). Use that
+component when your application already has a draft and its source text.
+
 `ResearchConfig` controls rounds (3), concurrency (3), sources (12), quote context
 per source (1,000 characters), and repair. Limits default to 12 model calls,
 8 tool calls and 120 seconds. Retries on timeouts and connection failures count

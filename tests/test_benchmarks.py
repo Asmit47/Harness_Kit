@@ -21,3 +21,30 @@ def test_benchmark_records_every_harness_and_baseline(tmp_path):
         "total": 1,
         "observed_cases": 1,
     }
+
+
+def test_evidence_benchmark_reports_offline_verdicts_and_calls(tmp_path):
+    output = tmp_path / "evidence.json"
+    subprocess.run(
+        [sys.executable, "-m", "benchmarks.evidence", "--out", str(output)],
+        cwd=Path(__file__).resolve().parent.parent,
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    data = json.loads(output.read_text())
+    assert data["model"] == "scripted"
+    assert data["quality"]["checker"]["correct"] == data["quality"]["checker"]["total"] == 6
+    assert data["quality"]["checker"]["false_support"] == 0
+    assert data["quality"]["checker"]["conflicts_with_both_sources"] == 1
+    assert data["quality"]["quote_only"]["false_support"] == 4
+    assert data["draft_coverage"] == {
+        "expected_claims": 2,
+        "missed_claims": 0,
+        "extra_claims": 0,
+        "status": "completed",
+    }
+    assert data["performance"]["checker"]["model_calls"] == 5
+    assert data["performance"]["checker"]["tool_calls"] == 0
+    assert data["performance"]["quote_only"]["model_calls"] == 0

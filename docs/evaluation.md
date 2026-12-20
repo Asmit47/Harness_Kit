@@ -1,5 +1,8 @@
 # Phase 1 evaluation
 
+For the Phase 2 component comparison and runnable demo, see the
+[evidence checker report](components/evidence/README.md#offline-evaluation).
+
 ## Reproduce
 
 ```sh

@@ -1,14 +1,36 @@
 # Harness Kit
 
-Four agent workflows for Python 3.11+ built on LangGraph. Bring a LangChain chat
-model or a typed callable and register the tools your application already uses.
+Python 3.11+ workflows and standalone components built on LangGraph. Bring a
+LangChain chat model or a typed callable and the tools your application uses.
 
-| Harness | Use it to | Inputs |
-|---|---|---|
-| [Research](docs/capabilities/research.md) | Answer questions with checked citations and surface disagreements | Question and read-only search |
-| [Personal AI](docs/capabilities/personal.md) | Use relevant personal context, look up information, and propose approved actions | Message, caller identity, optional memory and tools |
-| [Extraction](docs/capabilities/extraction.md) | Convert document text into validated fields with source offsets | Text and a Pydantic schema |
-| [Review](docs/capabilities/review.md) | Find defects and improve an artifact against a rubric | Artifact, criteria, optional validators |
+## Complete harnesses
+
+| Harness | What it does | Code | Import |
+|---|---|---|---|
+| [Research](docs/capabilities/research.md) | Find sources, check citations and flag disagreements | [research.py](src/harness_kit/research.py) | `from harness_kit import ResearchHarness` |
+| [Personal AI](docs/capabilities/personal.md) | Use scoped memory, run lookups and pause for write approval | [personal.py](src/harness_kit/personal.py) | `from harness_kit import PersonalHarness` |
+| [Extraction](docs/capabilities/extraction.md) | Turn text into validated fields with exact source offsets | [extraction.py](src/harness_kit/extraction.py) | `from harness_kit import ExtractionHarness` |
+| [Review](docs/capabilities/review.md) | Check a draft against a rubric and optionally revise it | [review.py](src/harness_kit/review.py) | `from harness_kit import ReviewHarness` |
+
+## Standalone components
+
+Add a capability to your existing application or LangGraph workflow.
+
+| Component | What it does | Code | Import |
+|---|---|---|---|
+| [Evidence checker](docs/components/evidence/README.md) | Check a draft or claims against supplied sources and explain each verdict | [evidence.py](src/harness_kit/components/evidence.py) | `from harness_kit.components import check_evidence` |
+
+For async calls and LangGraph, use `from harness_kit.components import acheck_evidence, evidence_node`.
+
+### Planned components
+
+The proposed paths and imports below describe future releases.
+
+| Plan | What it would do | Proposed code | Proposed import |
+|---|---|---|---|
+| Action confirmation | Check whether an intended effect occurred after a timeout while preserving unknown outcomes | `src/harness_kit/components/action.py` | `from harness_kit.components import confirm_action` |
+| Extract and check | Extract typed values and check whether exact source spans support them | `src/harness_kit/components/extract.py` | `from harness_kit.components import extract_and_check` |
+| Rubric checker (conditional) | Report findings and criterion coverage for a draft | `src/harness_kit/components/rubric.py` | `from harness_kit.components import check_rubric` |
 
 ## Install and run
 
@@ -18,6 +40,7 @@ Run these commands from a checkout.
 python -m pip install .
 python -m examples.harvie_like
 python -m examples.extract_and_review
+python -m examples.evidence_checker
 ```
 
 The examples run offline and require no credentials.

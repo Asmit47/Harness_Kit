@@ -29,3 +29,4 @@ jobs:
           python -m pip install --force-reinstall --no-deps dist/*.whl
           python -m examples.harvie_like
           python -m examples.extract_and_review
+          python -m examples.evidence_checker

@@ -90,6 +90,33 @@ def test_conflict_keeps_both_sources():
     assert len(result.conflicts) == 1 and len(result.sources) == 2
 
 
+def test_failed_repair_preserves_verified_subset_without_rechecking():
+    stages = []
+
+    def script(req):
+        stages.append(req.stage)
+        if req.stage == "research.repair":
+            raise RuntimeError("model unavailable")
+        output = model(req)
+        if req.stage == "research.assess":
+            output["claims"].append(
+                {
+                    "text": "The rehearsal is Tuesday.",
+                    "evidence": [{"source_id": "S1", "quote": "The launch is Tuesday."}],
+                }
+            )
+        if req.stage == "research.verify":
+            assert set(req.data) == {"claims", "conflicts", "question"}
+            assert len(req.data["claims"]) == 2
+        return output
+
+    result = await_or_run(script, [hit()])
+    assert result.status == "partial"
+    assert result.answer == "The launch is Tuesday. [S1]"
+    assert stages == ["research.plan", "research.assess", "research.verify", "research.repair"]
+    assert result.metrics.model_calls == 4
+
+
 def test_duplicate_and_irrelevant_results():
     def inspect(req):
         if req.stage == "research.assess":

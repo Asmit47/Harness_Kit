@@ -13,6 +13,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.runtime import Runtime
 from pydantic import Field, ValidationError
 
+from .components.evidence import EvidenceReference, _grounded, _judge_evidence
 from .runtime import Execution, Halt, Limits, Result, Schema, as_model, graph_config, run_sync
 
 
@@ -41,9 +42,8 @@ class Source(SearchHit):
     id: str
 
 
-class Evidence(Schema):
-    source_id: str
-    quote: str = Field(min_length=1, max_length=2000)
+class Evidence(EvidenceReference):
+    pass
 
 
 class Claim(Schema):
@@ -255,32 +255,25 @@ class ResearchHarness:
             return {"claims": [], "conflicts": []}
         sources = {source.id: source.text for source in state["sources"]}
 
-        def grounded(evidence: list[Evidence]) -> bool:
-            return all(
-                ref.quote.strip() and ref.quote in sources.get(ref.source_id, "")
-                for ref in evidence
-            )
-
         claims = [
             claim
             for claim in draft.claims
-            if grounded(claim.evidence) and not _INLINE_CITATION.search(claim.text)
+            if _grounded(claim.evidence, sources) and not _INLINE_CITATION.search(claim.text)
         ]
         conflicts = [
-            item
-            for item in draft.conflicts
-            if grounded(item.evidence) and len({ref.source_id for ref in item.evidence}) > 1
+            item for item in draft.conflicts if _grounded(item.evidence, sources, min_sources=2)
         ]
         if claims or conflicts:
             try:
-                verdict = await runtime.context.ask(
+                verdict = await _judge_evidence(
+                    runtime.context,
                     self.model,
                     "research.verify",
                     Verdict,
-                    "Independently verify that each entry is relevant to the question and "
-                    "fully entailed by its quoted evidence. For conflicts require actual "
-                    "disagreement. Return only supported zero-based indices.",
-                    {
+                    focus="Independently verify that each entry is relevant to the question and ",
+                    directions="For conflicts require actual disagreement. Return only supported "
+                    "zero-based indices.",
+                    data={
                         "question": state["question"],
                         "claims": [c.model_dump() for c in claims],
                         "conflicts": [c.model_dump() for c in conflicts],
