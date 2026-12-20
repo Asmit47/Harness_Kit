@@ -1,5 +1,13 @@
 """Standalone components for existing Python applications and LangGraph workflows."""
 
+from .action import (
+    ActionConfirmation,
+    ActionIntent,
+    ActionLookup,
+    ActionObservation,
+    aconfirm_action,
+    confirm_action,
+)
 from .evidence import (
     ClaimVerdict,
     EvidenceClaim,
@@ -12,6 +20,12 @@ from .evidence import (
 )
 
 __all__ = [
+    "ActionConfirmation",
+    "ActionIntent",
+    "ActionLookup",
+    "ActionObservation",
+    "aconfirm_action",
+    "confirm_action",
     "ClaimVerdict",
     "EvidenceClaim",
     "EvidenceReference",

@@ -32,6 +32,12 @@ use an external idempotency mechanism for side-effecting operations. A failed or
 timed-out write has an unknown outcome and is never retried by the harness.
 Store checkpoint contents according to host data-retention and security policies.
 
+After receiving a receipt, the host can opt into
+[action confirmation](../components/action/README.md) using an authoritative
+observation or a read-only destination lookup. Approval and write dispatch
+remain part of Personal AI. The host supplies the scope and the operation ID
+that connects the receipt to the destination.
+
 `PersonalConfig` defaults to six tool rounds, eight model calls, ten tool calls,
 and 90 seconds of active time. Memory lookups use the tool budget. An optional
 lightweight model can handle turn triage.

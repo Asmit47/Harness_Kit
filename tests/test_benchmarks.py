@@ -48,3 +48,29 @@ def test_evidence_benchmark_reports_offline_verdicts_and_calls(tmp_path):
     assert data["performance"]["checker"]["model_calls"] == 5
     assert data["performance"]["checker"]["tool_calls"] == 0
     assert data["performance"]["quote_only"]["model_calls"] == 0
+
+
+def test_action_benchmark_reports_safe_outcomes_and_read_counts(tmp_path):
+    output = tmp_path / "action.json"
+    subprocess.run(
+        [sys.executable, "-m", "benchmarks.action", "--out", str(output)],
+        cwd=Path(__file__).resolve().parent.parent,
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    data = json.loads(output.read_text())
+    assert data["backend"] == "simulated"
+    assert data["quality"]["checker"] == {
+        "correctly_resolved": 2,
+        "unresolved": 6,
+        "false_confirmations": 0,
+        "status_matches": 8,
+        "total": 8,
+    }
+    assert data["quality"]["leave_unknown"]["unresolved"] == 8
+    assert data["performance"]["checker"]["read_calls"] == 8
+    for variant in ("leave_unknown", "checker"):
+        assert data["performance"][variant]["extra_writes"] == 0
+        assert data["performance"][variant]["model_calls"] == 0

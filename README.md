@@ -19,8 +19,10 @@ Add a capability to your existing application or LangGraph workflow.
 | Component | What it does | Code | Import |
 |---|---|---|---|
 | [Evidence checker](docs/components/evidence/README.md) | Check a draft or claims against supplied sources and explain each verdict | [evidence.py](src/harness_kit/components/evidence.py) | `from harness_kit.components import check_evidence` |
+| [Action confirmation](docs/components/action/README.md) | Check whether a destination recorded an intended effect after an ambiguous action result | [action.py](src/harness_kit/components/action.py) | `from harness_kit.components import confirm_action` |
 
-For async calls and LangGraph, use `from harness_kit.components import acheck_evidence, evidence_node`.
+For async applications, import `acheck_evidence` or `aconfirm_action`. For a
+ready-made LangGraph evidence node, import `evidence_node`.
 
 ### Planned components
 
@@ -28,7 +30,6 @@ The proposed paths and imports below describe future releases.
 
 | Plan | What it would do | Proposed code | Proposed import |
 |---|---|---|---|
-| Action confirmation | Check whether an intended effect occurred after a timeout while preserving unknown outcomes | `src/harness_kit/components/action.py` | `from harness_kit.components import confirm_action` |
 | Extract and check | Extract typed values and check whether exact source spans support them | `src/harness_kit/components/extract.py` | `from harness_kit.components import extract_and_check` |
 | Rubric checker (conditional) | Report findings and criterion coverage for a draft | `src/harness_kit/components/rubric.py` | `from harness_kit.components import check_rubric` |
 
@@ -41,6 +42,7 @@ python -m pip install .
 python -m examples.harvie_like
 python -m examples.extract_and_review
 python -m examples.evidence_checker
+python -m examples.confirm_action
 ```
 
 The examples run offline and require no credentials.
