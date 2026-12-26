@@ -29,7 +29,7 @@ For an existing LangGraph node, wrap the answer-producing function before compil
 graph.add_node("chat", attach(chat_node, model=model))
 ```
 
-The node can return text in a state field or a terminal `AIMessage` in `messages`. Tool requests pass through so the existing agent can finish its tool loop. Configure `source_tools={"rag_search": parse_results}` to supply sources from a trusted tool. The parser receives a `ToolMessage` and returns source records containing `id` and `text`. Return an empty list for failed or empty results. The checker pairs tool results with calls from the current turn.
+The node can return text in a state field or a terminal `AIMessage` in `messages`. The attachment preserves tool requests and removes any draft prose that accompanies them. Configure `source_tools={"rag_search": parse_results}` to supply sources from a trusted tool. The parser receives a `ToolMessage` and returns source records containing `id` and `text`. Return an empty list for failed or empty results. The checker uses uniquely paired results from the current turn.
 
 An attached compiled graph without a checkpointer supports final-value `invoke` and `ainvoke`. For a graph that saves history, attach to the answer node before compilation. Render the checked node result or final output in the interface. Early model callbacks and raw token streams can expose draft text, so use a neutral progress indicator while waiting for verification.
 

@@ -268,21 +268,27 @@ class Execution:
             self.exhausted = True
             raise Halt("token_limit")
         response = await self.attempt(stage, "model", model, request)
-        if isinstance(response, BaseModel) and getattr(type(response), "_harness_kit_reply", False):
-            response = ModelReply.model_validate(response, from_attributes=True)
-        if isinstance(response, ModelReply):
-            if response.input_tokens is not None:
-                self.metrics.input_tokens = (self.metrics.input_tokens or 0) + response.input_tokens
-            if response.output_tokens is not None:
-                self.metrics.output_tokens = (
-                    self.metrics.output_tokens or 0
-                ) + response.output_tokens
-            if response.input_tokens is not None and response.output_tokens is not None:
-                self.metrics.measured_calls += 1
-            response = response.value
-        if isinstance(response, BaseModel):
-            response = response.model_dump(mode="json")
         try:
+            if isinstance(response, BaseModel) and getattr(
+                type(response), "_harness_kit_reply", False
+            ):
+                response = ModelReply.model_validate(
+                    response.model_dump(include={"value", "input_tokens", "output_tokens"})
+                )
+            if isinstance(response, ModelReply):
+                if response.input_tokens is not None:
+                    self.metrics.input_tokens = (
+                        self.metrics.input_tokens or 0
+                    ) + response.input_tokens
+                if response.output_tokens is not None:
+                    self.metrics.output_tokens = (
+                        self.metrics.output_tokens or 0
+                    ) + response.output_tokens
+                if response.input_tokens is not None and response.output_tokens is not None:
+                    self.metrics.measured_calls += 1
+                response = response.value
+            if isinstance(response, BaseModel):
+                response = response.model_dump(mode="json")
             raw = response if isinstance(response, str) else encode(response)
             if len(raw) > self.limits.output_chars:
                 raise ValueError("output limit")

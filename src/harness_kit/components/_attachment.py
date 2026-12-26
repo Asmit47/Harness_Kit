@@ -115,8 +115,22 @@ def attach_checks(target: Any, *checks: Check, answer: str | None = None) -> Any
         if not messages or not isinstance(messages[-1], AIMessage):
             raise ValueError("Expected a terminal assistant message or tool call")
         message = messages[-1]
-        if message.tool_calls or message.invalid_tool_calls:
-            return output
+
+        def replace_message_text(text: str) -> None:
+            if text == message.content:
+                return
+            updated = message.model_copy(update={"content": text})
+            if isinstance(value, list):
+                fields[key] = [*messages[:-1], updated]
+            elif isinstance(value, tuple):
+                fields[key] = (*messages[:-1], updated)
+            else:
+                fields[key] = updated
+
+        if message.tool_calls:
+            # Preserve tool requests without publishing or checkpointing their draft prose.
+            replace_message_text("")
+            return fields
         if not isinstance(message.content, str):
             raise TypeError("Map non-text assistant content to a text answer field")
         history = messages
@@ -124,14 +138,7 @@ def attach_checks(target: Any, *checks: Check, answer: str | None = None) -> Any
             history = _messages(state.get("messages")) + messages
         reply = Reply(message.content, state, fields, history, key)
         await run_checks(reply)
-        if reply.final_text != message.content:
-            updated = message.model_copy(update={"content": reply.final_text})
-            if isinstance(value, list):
-                fields[key] = [*messages[:-1], updated]
-            elif isinstance(value, tuple):
-                fields[key] = (*messages[:-1], updated)
-            else:
-                fields[key] = updated
+        replace_message_text(reply.final_text)
         return fields
 
     def wrap(function: Callable[..., Any]) -> Callable[..., Any]:

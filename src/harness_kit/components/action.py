@@ -51,6 +51,18 @@ _Observation = ActionObservation | Mapping[str, Any] | None
 ActionLookup = Callable[[ActionIntent], _Observation | Awaitable[_Observation]]
 
 
+def _lookup_limits(max_age_seconds: float, timeout_seconds: float) -> Limits:
+    if not isfinite(max_age_seconds) or max_age_seconds <= 0:
+        raise ValueError("max_age_seconds must be finite and positive")
+    return Limits(
+        model_calls=1,
+        tool_calls=1,
+        seconds=timeout_seconds,
+        attempt_seconds=timeout_seconds,
+        retries=0,
+    )
+
+
 async def aconfirm_action(
     receipt: ActionReceipt,
     *,
@@ -63,17 +75,7 @@ async def aconfirm_action(
     """Check one receipt against supplied evidence or one caller-authorized read."""
     if observation is not None and lookup is not None:
         raise ValueError("Supply at most one of observation or lookup")
-    if not isfinite(max_age_seconds) or max_age_seconds <= 0:
-        raise ValueError("max_age_seconds must be finite and positive")
-    execution = Execution(
-        Limits(
-            model_calls=1,
-            tool_calls=1,
-            seconds=timeout_seconds,
-            attempt_seconds=timeout_seconds,
-            retries=0,
-        )
-    )
+    execution = Execution(_lookup_limits(max_age_seconds, timeout_seconds))
 
     def result(
         status: _Outcome, reason: str, evidence_ref: str | None = None

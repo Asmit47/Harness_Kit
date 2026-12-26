@@ -35,20 +35,27 @@ def _tool_sources(messages: list[Any], parsers: Mapping[str, SourceParser]) -> l
     )
     if start is None:
         return []
-    calls: dict[str, str] = {}
-    sources: list[EvidenceSource] = []
+    calls: dict[str, str | None] = {}
+    results: dict[str, ToolMessage | None] = {}
     for message in messages[start + 1 :]:
         if isinstance(message, AIMessage):
-            calls.update({call["id"]: call["name"] for call in message.tool_calls if call["id"]})
-        if isinstance(message, ToolMessage):
-            name = calls.get(message.tool_call_id)
-            if name is None or name not in parsers or message.status != "success":
-                continue
-            if message.name and message.name != name:
-                continue
-            for record in _source_records(parsers[name](message)):
-                # Excerpt IDs can repeat across calls to the same source tool.
-                sources.append(record.model_copy(update={"id": f"T{len(sources) + 1}:{record.id}"}))
+            for call in message.tool_calls:
+                if call_id := call["id"]:
+                    calls[call_id] = None if call_id in calls else call["name"]
+        elif isinstance(message, ToolMessage) and message.tool_call_id in calls:
+            call_id = message.tool_call_id
+            results[call_id] = None if call_id in results else message
+
+    sources: list[EvidenceSource] = []
+    for result_id, result in results.items():
+        name = calls[result_id]
+        if result is None or name is None or name not in parsers or result.status != "success":
+            continue
+        if result.name and result.name != name:
+            continue
+        for record in _source_records(parsers[name](result)):
+            # Excerpt IDs can repeat across calls to the same source tool.
+            sources.append(record.model_copy(update={"id": f"T{len(sources) + 1}:{record.id}"}))
     return sources
 
 

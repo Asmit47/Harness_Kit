@@ -4,10 +4,10 @@ Try Action Confirmation with a simulated ₹1,499 refund. The original agent say
 
 ## Run the example
 
-Use Python 3.11 or newer. Put `action_confirmation-0.2.0.zip` in a new directory and run these commands from that directory. If you are working from a checkout, create the ZIP with `python tools/export_components.py --component action_confirmation` and find it in `dist`.
+Use Python 3.11 or newer. Put the Action Confirmation ZIP in a new directory and run these commands from that directory. Substitute the version shown in your ZIP filename. From a checkout, run `python tools/export_components.py --component action_confirmation` to build the ZIP in `dist`.
 
 ```sh
-python -m zipfile -e action_confirmation-0.2.0.zip .
+python -m zipfile -e action_confirmation-0.2.1.zip .
 python -m venv .venv
 .venv/bin/python -m pip install -r action_confirmation/requirements.txt
 .venv/bin/python -m action_confirmation.example
@@ -47,6 +47,8 @@ In LangGraph, wrap the answer node before compiling a graph that saves chat hist
 ```python
 graph.add_node("reply", attach(reply, lookup=read_destination))
 ```
+
+Use checked state updates to render the reply. Keep provider token streams and raw draft fields out of the interface. Put the write and its receipt in a separate checkpointed step before the reply node, and use the destination's operation ID to make any write retries safe. On a new turn, supply the action records for that turn.
 
 ## Choose the next component
 

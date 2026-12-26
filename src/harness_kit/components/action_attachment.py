@@ -6,7 +6,14 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 from ._attachment import Check, Reply, attach_checks
-from .action import ActionConfirmation, ActionIntent, ActionLookup, ActionReceipt, aconfirm_action
+from .action import (
+    ActionConfirmation,
+    ActionIntent,
+    ActionLookup,
+    ActionReceipt,
+    _lookup_limits,
+    aconfirm_action,
+)
 
 
 def action_check(
@@ -19,6 +26,7 @@ def action_check(
     """Configure action confirmation for a host-owned action record or list."""
     if not actions.strip():
         raise ValueError("The actions field must be nonblank")
+    _lookup_limits(max_age_seconds, timeout_seconds)
 
     async def apply(reply: Reply) -> None:
         records = reply.read(actions)

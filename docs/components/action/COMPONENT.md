@@ -26,6 +26,7 @@ The operation was accepted but the destination still reports pending. The checke
 
 - Map the field with `actions="your_field"`. Supply an action record or an ordered list of records. Each record contains the original `receipt` and trusted `intent`, plus a fresh `observation` or an authorized read configured with `lookup=read_destination`.
 - Bind the intent to the actual write in the host. Include the destination’s operation ID, caller scope and exact effect. Use read-only credentials and map the destination’s actual fields to the observation.
+- In a resumable LangGraph workflow, keep the write and its saved receipt in a step before the checked reply. Supply records for the current turn and render the checked state update after verification.
 - The component replaces the draft on the configured action path with an outcome for each operation. This keeps unsupported side claims out of the status reply. Missing, stale or mismatched data leads to uncertainty. The checker never retries a write.
 - Use `confirm_action` or `aconfirm_action` for a structured verdict. Use `action_check(...)` with `attach_checks` when combining components.
 

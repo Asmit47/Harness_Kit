@@ -1,5 +1,7 @@
 # Phase 1 evaluation
 
+For the current portable components, see the [Phase 4 reliability results](reliability.md).
+
 See the Phase 2 reports for [evidence checking](components/evidence/README.md#offline-evaluation),
 [action confirmation](components/action/README.md#offline-evaluation) and
 [extract and check](components/extract_and_check/README.md#offline-evaluation)
