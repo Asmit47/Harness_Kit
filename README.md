@@ -33,6 +33,10 @@ Run `python tools/export_components.py` to build folders and ZIPs in `dist`.
 Copy the folder for the check you need. Each folder works in plain Python and
 can attach to a LangGraph answer node.
 
+Start with the simulated refund to see an unchecked success claim become a
+pending status. It runs from the ZIP with no agent checkout or credentials.
+[Five-minute quickstart](docs/components/quickstart.md)
+
 | Folder | Guide |
 |---|---|
 | `evidence_checker` | [Check a reply against trusted sources](docs/components/evidence/COMPONENT.md) |
@@ -60,7 +64,7 @@ The host runs once. Checks apply extraction, evidence, action confirmation and
 rubric evaluation in that order. On an action path, the destination status
 determines the final reply. Keep these checks before display and storage.
 
-## Install and run
+## Install and run the full library
 
 Run these commands from a checkout.
 
@@ -75,7 +79,7 @@ python -m examples.extract_and_check
 
 The examples run offline and require no credentials.
 
-## Quick start
+## Use the complete harnesses
 
 Both `run` and `arun` return typed results. Use `arun` inside an existing event
 loop. Each harness is also importable directly from its own submodule.

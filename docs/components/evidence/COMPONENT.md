@@ -2,52 +2,13 @@
 
 Add this folder to a Python agent that already has trusted source text. The attached checker verifies the draft and returns the checked answer in the original output format.
 
-## Setup
+## Try it
 
-Copy the entire `evidence_checker` folder next to your agent. Use Python 3.11 or newer and install Pydantic.
+Copy the entire `evidence_checker` folder next to your agent. From the parent directory, use Python 3.11 or newer to install its dependency and run the included example. Its model replies are scripted.
 
 ```sh
-python -m pip install 'pydantic>=2.12,<3'
-```
-
-The core accepts a sync or async callable that receives a `ModelRequest`. It can also use an existing LangChain chat model when `langchain-core` and the provider package are installed. For LangGraph nodes and compiled graphs, use the LangGraph dependencies already installed in the host. The archive version is also available as `evidence_checker.__version__`.
-
-## Try a correction
-
-Save this example next to the folder and run it with Python. The scripted model makes the demonstration work without credentials.
-
-```python
-from evidence_checker import attach
-
-
-def reply():
-    return {
-        "answer": "The rehearsal is Monday. The launch is Tuesday.",
-        "sources": [{"id": "notice", "text": "The rehearsal is Monday."}],
-    }
-
-
-def demo_model(request):
-    return {
-        "verdicts": [
-            {
-                "claim_id": "C1",
-                "verdict": "supported",
-                "reason": "The notice gives the rehearsal date.",
-                "evidence": [{"source_id": "notice", "quote": "The rehearsal is Monday."}],
-            },
-            {
-                "claim_id": "C2",
-                "verdict": "unsupported",
-                "reason": "The notice gives no launch date.",
-                "evidence": [],
-            },
-        ]
-    }
-
-
-reply = attach(reply, model=demo_model)
-print(reply()["answer"])
+python -m pip install -r evidence_checker/requirements.txt
+python -m evidence_checker.example
 ```
 
 ```text
@@ -55,6 +16,8 @@ The rehearsal is Monday.
 
 I couldn’t verify every detail against the available sources.
 ```
+
+The core accepts a sync or async callable that receives a `ModelRequest`. It can also use an existing LangChain chat model when `langchain-core` and the provider package are installed.
 
 ## Attach to your agent
 
@@ -76,3 +39,9 @@ An attached compiled graph without a checkpointer supports final-value `invoke` 
 - Verification looks at complete text units and checks that supplied quotes exist in the cited sources. If two claims share one unit, the evidence must support both for the unit to survive. Formatted content is checked as a whole to preserve its structure.
 - The model judges whether the sources support the text. Pass only sources you trust and may share with that model. Missing or ambiguous answer fields raise an error. Missing evidence produces an uncertainty response.
 - Pass `limits=Limits(...)` to control time and model calls. Use `check_evidence` or `acheck_evidence` for an explicit report instead of modifying the reply.
+
+## Update or remove
+
+The archive filename and `evidence_checker.__version__` show the version. To update, move the current folder out of the project and copy in the replacement under the same package name. Install its listed requirements, then rerun the example and your integration tests.
+
+To remove the component, remove its import and attachment, then delete the folder. Update any consumers of its output before removing it.

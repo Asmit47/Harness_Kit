@@ -70,7 +70,7 @@ RELATIVE_IMPORT = re.compile(r"^(from )(\.+)([\w.]+)( import )", re.MULTILINE)
 def copy_module(path: str, modules: dict[str, str]) -> str:
     def relocate(match: re.Match[str]) -> str:
         imported = Path(path).parents[len(match[2]) - 1] / match[3].replace(".", "/")
-        imported_path = str(imported.with_suffix(".py"))
+        imported_path = imported.with_suffix(".py").as_posix()
         if imported_path not in modules:
             raise ValueError(f"{path} imports {imported_path}, which is missing from the download")
         return f"from .{modules[imported_path]} import "
@@ -79,9 +79,11 @@ def copy_module(path: str, modules: dict[str, str]) -> str:
 
 
 def export(destination: Path, name: str) -> Path:
-    version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
-        "version"
-    ]
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    version = project["version"]
+    pydantic = next(
+        requirement for requirement in project["dependencies"] if requirement.startswith("pydantic")
+    )
     guide, specific, imports = COMPONENTS[name]
     modules = {**COMMON, **specific}
     package_imports = (
@@ -95,12 +97,13 @@ def export(destination: Path, name: str) -> Path:
         for item in line.split(" import ", 1)[1].split(", ")
     ]
     init = "\n".join(package_imports)
+    documentation = ROOT / f"docs/components/{guide}"
     files = {
         "__init__.py": f"{init}\n\n__version__ = {version!r}\n__all__ = {public!r}\n",
         **{f"{module}.py": copy_module(path, modules) for path, module in modules.items()},
-        "COMPONENT.md": (ROOT / f"docs/components/{guide}/COMPONENT.md").read_text(
-            encoding="utf-8"
-        ),
+        "COMPONENT.md": (documentation / "COMPONENT.md").read_text(encoding="utf-8"),
+        "example.py": (documentation / "example.py").read_text(encoding="utf-8"),
+        "requirements.txt": pydantic + "\n",
         "LICENSE": (ROOT / "LICENSE").read_text(encoding="utf-8"),
     }
     component = destination / name

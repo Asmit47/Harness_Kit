@@ -4,39 +4,23 @@ Copy the `action_confirmation` folder into a Python 3.11+ project with Pydantic 
 
 ## Try it
 
-```python
-from time import time
-from action_confirmation import attach
+From the folder that contains `action_confirmation`, install the listed dependency and run the included simulation. It uses a local fixture and makes no real payment.
 
-intent = {
-    "user_id": "customer-1",
-    "session_id": "chat-1",
-    "operation_id": "refund-1",
-    "effect": {"amount": 1499, "currency": "INR"},
-}
-
-
-def answer():
-    return {
-        "answer": "Your refund was completed.",
-        "actions": {
-            "receipt": {"action_id": "local-1", "tool": "refund", "status": "succeeded"},
-            "intent": intent,
-            "observation": {
-                "intent": intent,
-                "status": "pending",
-                "observed_at": time(),
-                "evidence_ref": "refund-1",
-            },
-        },
-    }
-
-
-answer = attach(answer)
-print(answer()["answer"])
+```sh
+python -m pip install -r action_confirmation/requirements.txt
+python -m action_confirmation.example
 ```
 
-Expected output is `The action is pending.`
+```text
+Original reply
+Your ₹1,499 refund was completed.
+
+Checked reply
+The action is pending.
+Refund writes in the checked run = 1
+```
+
+The operation was accepted but the destination still reports pending. The checked run looks up its status once and leaves the number of writes at one.
 
 ## Connect to your agent
 
@@ -44,3 +28,9 @@ Expected output is `The action is pending.`
 - Bind the intent to the actual write in the host. Include the destination’s operation ID, caller scope and exact effect. Use read-only credentials and map the destination’s actual fields to the observation.
 - The component replaces the draft on the configured action path with an outcome for each operation. This keeps unsupported side claims out of the status reply. Missing, stale or mismatched data leads to uncertainty. The checker never retries a write.
 - Use `confirm_action` or `aconfirm_action` for a structured verdict. Use `action_check(...)` with `attach_checks` when combining components.
+
+## Update or remove
+
+The archive filename and `action_confirmation.__version__` show the version. To update, move the current folder out of the project and copy in the replacement under the same package name. Install its listed requirements, then rerun the example and your integration tests.
+
+To remove the component, remove its import and attachment, then delete the folder. Update any consumers of its output before removing it.

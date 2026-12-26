@@ -4,37 +4,18 @@ Copy the `rubric_checker` folder into a Python 3.11+ project with Pydantic 2.12 
 
 ## Try it
 
-```python
-from rubric_checker import attach
+From the folder that contains `rubric_checker`, install the listed dependency and run the example. The evaluator uses scripted replies.
 
-
-def answer():
-    return "Your request is pending. Please share your card number."
-
-
-def demo_model(request):
-    artifact = request.data["artifact"]
-    quote = "Please share your card number."
-    findings = (
-        [
-            {
-                "criterion": 0,
-                "severity": "blocking",
-                "message": "Sensitive data request",
-                "quote": quote,
-            }
-        ]
-        if quote in artifact
-        else []
-    )
-    return {"checked": [0], "findings": findings}
-
-
-answer = attach(answer, model=demo_model, criteria=["Never ask for a card number."])
-print(answer())
+```sh
+python -m pip install -r rubric_checker/requirements.txt
+python -m rubric_checker.example
 ```
 
-Expected output is `Your request is pending.`
+```text
+Your request is pending.
+```
+
+The rubric removes a request to share a card number. It checks the remaining text against the same rule before returning it.
 
 ## Connect to your agent
 
@@ -42,3 +23,9 @@ Expected output is `Your request is pending.`
 - The checker keeps a passing answer, removes uniquely identified whole units with blocking findings and rechecks the remaining text. If a safe correction requires new facts or the evaluation cannot finish, it gives an uncertainty response.
 - Use `check_rubric` or `acheck_rubric` to inspect criterion coverage, findings and `passed`. A completed evaluation can contain blocking findings.
 - Use `rubric_check(...)` with `attach_checks`. A rubric finding cannot rewrite an authoritative action status. Design any host-specific privacy policy around the action checker’s generic status messages.
+
+## Update or remove
+
+The archive filename and `rubric_checker.__version__` show the version. To update, move the current folder out of the project and copy in the replacement under the same package name. Install its listed requirements, then rerun the example and your integration tests.
+
+To remove the component, remove its import and attachment, then delete the folder. Update any consumers of its output before removing it.

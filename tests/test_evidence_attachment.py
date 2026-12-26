@@ -220,15 +220,22 @@ for name in ("harness_kit", "langchain_core", "langgraph"):
             "evidence_checker",
             SUPPORTED + "\n\nI couldn’t verify every detail against the available sources.",
         ),
-        ("action_confirmation", "The action is pending."),
+        (
+            "action_confirmation",
+            "Original reply\nYour ₹1,499 refund was completed.\n\n"
+            "Checked reply\nThe action is pending.\nRefund writes in the checked run = 1",
+        ),
         ("extract_and_check", "{'amount': 1499}"),
         ("rubric_checker", "Your request is pending."),
     ],
 )
 def test_exported_archive_runs_with_only_pydantic(tmp_path, folder, expected):
     def example(isolated):
-        guide = (isolated / folder / "COMPONENT.md").read_text(encoding="utf-8")
-        return guide.split("```python\n", 1)[1].split("```", 1)[0]
+        package = isolated / folder
+        assert (package / "COMPONENT.md").is_file()
+        assert (package / "requirements.txt").read_text(encoding="utf-8").startswith("pydantic")
+        assert (package / "example.py").is_file()
+        return f'import runpy\nrunpy.run_module("{folder}.example", run_name="__main__")'
 
     assert run_exported_components(tmp_path, ["--component", folder], example) == expected
 
