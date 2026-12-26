@@ -11,12 +11,13 @@ from concurrent.futures import ThreadPoolExecutor
 from contextvars import copy_context
 from dataclasses import dataclass
 from functools import partial
-from typing import Any, Literal, Protocol, TypeVar
+from typing import TYPE_CHECKING, Any, Literal, Protocol, TypeVar
 from uuid import uuid4
 
-from langchain_core.runnables import RunnableConfig
-from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+if TYPE_CHECKING:
+    from langchain_core.runnables import RunnableConfig
 
 T = TypeVar("T")
 Output = TypeVar("Output", bound=BaseModel)
@@ -120,6 +121,8 @@ def encode(value: Any) -> str:
 def as_model(model: Any) -> Model:
     """Accept a structured callable or an existing LangChain chat model."""
     if hasattr(model, "ainvoke"):
+        from langchain_core.messages import HumanMessage, SystemMessage
+
         cache: dict[str, Any] = {}
 
         async def chat(request: ModelRequest) -> ModelReply:

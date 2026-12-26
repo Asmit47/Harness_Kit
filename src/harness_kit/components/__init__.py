@@ -18,6 +18,7 @@ from .evidence import (
     check_evidence,
     evidence_node,
 )
+from .evidence_attachment import attach_evidence
 from .extract import (
     ExtractAndCheckResult,
     FieldEvidenceDecision,
@@ -40,6 +41,7 @@ __all__ = [
     "acheck_evidence",
     "check_evidence",
     "evidence_node",
+    "attach_evidence",
     "ExtractAndCheckResult",
     "FieldEvidenceDecision",
     "aextract_and_check",

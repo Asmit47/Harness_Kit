@@ -1,0 +1,213 @@
+from __future__ import annotations
+
+import importlib.util
+import subprocess
+import sys
+from pathlib import Path
+from typing import Annotated, TypedDict
+from zipfile import ZipFile
+
+import pytest
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
+from langchain_core.runnables import RunnableConfig
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import START, StateGraph
+from langgraph.graph.message import add_messages
+
+from harness_kit.components import attach_evidence
+
+SUPPORTED = "The rehearsal is Monday."
+UNSUPPORTED = "The launch is Tuesday."
+DRAFT = f"{SUPPORTED} {UNSUPPORTED}"
+SOURCES = [{"id": "notice", "text": SUPPORTED}]
+
+
+def model(request):
+    assert request.stage == "evidence.verify"
+    source = request.data["sources"][0]
+    return {
+        "verdicts": [
+            {
+                "claim_id": claim["id"],
+                "verdict": "supported" if claim["text"] == SUPPORTED else "unsupported",
+                "reason": "Fixture judgment.",
+                "evidence": (
+                    [{"source_id": source["id"], "quote": SUPPORTED}]
+                    if claim["text"] == SUPPORTED
+                    else []
+                ),
+            }
+            for claim in request.data["claims"]
+        ]
+    }
+
+
+def test_python_attachment_corrects_once_and_preserves_custom_state():
+    calls = []
+    result = {"final_answer": DRAFT, "answer": "internal note", "hits": SOURCES, "count": 7}
+
+    def agent(*, state):
+        calls.append(state)
+        return result
+
+    checked = attach_evidence(agent, model=model, answer="final_answer", sources="hits")
+    output = checked(state={"id": 1})
+    assert calls == [{"id": 1}]
+    assert output["final_answer"].startswith(SUPPORTED)
+    assert UNSUPPORTED not in output["final_answer"]
+    assert output == {**result, "final_answer": output["final_answer"]}
+    assert result["final_answer"] == DRAFT
+
+
+@pytest.mark.parametrize("broken", [False, True])
+async def test_async_return_preserves_a_supported_draft_or_falls_back(broken):
+    async def agent(state):
+        return " " + SUPPORTED + " "
+
+    def verifier(request):
+        if broken:
+            raise TimeoutError("private provider detail")
+        return model(request)
+
+    checked = attach_evidence(agent, model=verifier)
+    result = await checked({"sources": SOURCES})
+    if broken:
+        assert "couldn’t verify" in result
+        assert SUPPORTED not in result
+        assert "private" not in result
+    else:
+        assert result == " " + SUPPORTED + " "
+    assert "couldn’t verify" in await checked({})
+
+
+def test_ambiguous_answer_fields_require_mapping():
+    checked = attach_evidence(lambda: {"answer": DRAFT, "draft": DRAFT}, model=model)
+    with pytest.raises(ValueError, match="Set answer="):
+        checked()
+
+
+def test_does_not_remove_a_word_from_a_mixed_claim():
+    draft = "The rehearsal is Monday and the launch is Tuesday."
+    checked = attach_evidence(lambda: {"answer": draft, "sources": SOURCES}, model=model)
+    assert "couldn’t verify an answer" in checked()["answer"]
+
+
+class State(TypedDict):
+    messages: Annotated[list[BaseMessage], add_messages]
+
+
+def test_langgraph_node_checks_before_checkpoint_and_ignores_old_tool_results():
+    tool_id = "call-1"
+    seen = []
+
+    def chat(state: State, config: RunnableConfig):
+        assert config["configurable"]["thread_id"] == "example"
+        last = state["messages"][-1]
+        if isinstance(last, HumanMessage) and last.content == "Find the date":
+            return {
+                "messages": AIMessage(
+                    content="", tool_calls=[{"name": "search", "args": {}, "id": tool_id}]
+                )
+            }
+        return {
+            "messages": AIMessage(
+                content=DRAFT,
+                id=f"answer-{sum(isinstance(item, HumanMessage) for item in state['messages'])}",
+                response_metadata={"model": "demo"},
+            )
+        }
+
+    def tool(_state):
+        return {"messages": [ToolMessage(name="search", content=SUPPORTED, tool_call_id=tool_id)]}
+
+    def parse_result(message):
+        seen.append(message.tool_call_id)
+        return [{"id": "notice", "text": message.content}]
+
+    graph = StateGraph(State)
+    graph.add_node(
+        "chat", attach_evidence(chat, model=model, source_tools={"search": parse_result})
+    )
+    graph.add_node("tool", tool)
+    graph.add_edge(START, "chat")
+    graph.add_conditional_edges(
+        "chat", lambda state: "tool" if state["messages"][-1].tool_calls else "__end__"
+    )
+    graph.add_edge("tool", "chat")
+    agent = graph.compile(checkpointer=InMemorySaver())
+    config = {"configurable": {"thread_id": "example"}}
+    reply = agent.invoke({"messages": [HumanMessage(content="Find the date")]}, config)
+    checked = reply["messages"][-1]
+    assert checked.content.startswith(SUPPORTED)
+    assert UNSUPPORTED not in checked.content
+    assert checked.id == "answer-1" and checked.response_metadata == {"model": "demo"}
+    assert agent.get_state(config).values["messages"][-1] == checked
+    assert seen == [tool_id]
+
+    follow_up = agent.invoke({"messages": [HumanMessage(content="Try again")]}, config)
+    assert "couldn’t verify" in follow_up["messages"][-1].content
+    assert seen == [tool_id]
+    with pytest.raises(ValueError, match="answer node"):
+        attach_evidence(agent, model=model)
+
+
+@pytest.mark.parametrize("async_call", [False, True])
+async def test_compiled_graph_final_invocation(async_call):
+    class Answer(TypedDict, total=False):
+        answer: str
+        sources: list[dict[str, str]]
+
+    graph = StateGraph(Answer)
+    graph.add_node("chat", lambda _: {"answer": DRAFT, "sources": SOURCES})
+    graph.add_edge(START, "chat")
+    checked = attach_evidence(graph.compile(), model=model)
+    if async_call:
+        output = await checked.ainvoke({})
+    else:
+        import asyncio
+
+        output = await asyncio.to_thread(checked.invoke, {})
+    assert output["answer"].startswith(SUPPORTED)
+    assert UNSUPPORTED not in output["answer"]
+    with pytest.raises(ValueError, match="final-value"):
+        await checked.ainvoke({}, stream_mode="messages")
+
+
+def test_exported_archive_runs_with_only_pydantic(tmp_path):
+    script = Path(__file__).resolve().parents[1] / "tools/export_evidence_checker.py"
+    subprocess.run([sys.executable, str(script), "--output", str(tmp_path)], check=True)
+    isolated = tmp_path / "clean"
+    isolated.mkdir()
+    with ZipFile(next(tmp_path.glob("evidence_checker-*.zip"))) as archive:
+        archive.extractall(isolated)
+
+    # Expose only Pydantic and its dependencies to a Python process with site imports disabled.
+    for name in (
+        "pydantic",
+        "pydantic_core",
+        "typing_extensions",
+        "typing_inspection",
+        "annotated_types",
+    ):
+        spec = importlib.util.find_spec(name)
+        location = Path(spec.origin)
+        location = location.parent if spec.submodule_search_locations else location
+        (isolated / location.name).symlink_to(location, target_is_directory=location.is_dir())
+    guide = (isolated / "evidence_checker/COMPONENT.md").read_text(encoding="utf-8")
+    example = guide.split("```python\n", 1)[1].split("```", 1)[0]
+    setup = """import importlib.util
+import sys
+
+sys.path.insert(0, ".")
+for name in ("harness_kit", "langchain_core", "langgraph"):
+    assert importlib.util.find_spec(name) is None, name
+"""
+    completed = subprocess.run(
+        [sys.executable, "-I", "-S", "-c", setup + example],
+        check=True,
+        cwd=isolated,
+        capture_output=True,
+        text=True,
+    )
+    assert completed.stdout.strip().startswith(SUPPORTED)
+    assert UNSUPPORTED not in completed.stdout

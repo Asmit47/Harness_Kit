@@ -26,6 +26,16 @@ For async applications, import `acheck_evidence`, `aconfirm_action` or
 `aextract_and_check`. For a ready-made LangGraph evidence node, import
 `evidence_node`.
 
+### Portable Evidence Checker
+
+Run `python tools/export_evidence_checker.py` to build a downloadable Evidence
+Checker folder and ZIP in `dist`. Copy the folder into an existing Python
+project and use `from evidence_checker import attach` to check and correct
+replies before delivery. The same folder works in LangGraph. See the
+[component guide](docs/components/evidence/COMPONENT.md) for setup and an
+offline example. Installed Harness Kit callers can use
+`from harness_kit.components import attach_evidence`.
+
 ### Planned components
 
 The proposed paths and imports below describe future releases.
