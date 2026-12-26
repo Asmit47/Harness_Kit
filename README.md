@@ -21,28 +21,44 @@ Add a capability to your existing application or LangGraph workflow.
 | [Evidence checker](docs/components/evidence/README.md) | Check a draft or claims against supplied sources and explain each verdict | [evidence.py](src/harness_kit/components/evidence.py) | `from harness_kit.components import check_evidence` |
 | [Action confirmation](docs/components/action/README.md) | Check whether a destination recorded an intended effect after an ambiguous action result | [action.py](src/harness_kit/components/action.py) | `from harness_kit.components import confirm_action` |
 | [Extract and check](docs/components/extract_and_check/README.md) | Extract typed values and verify that exact source spans support them | [extract.py](src/harness_kit/components/extract.py) | `from harness_kit.components import extract_and_check` |
+| [Rubric checker](docs/components/rubric/COMPONENT.md) | Check a draft against criteria and report coverage and findings | [rubric.py](src/harness_kit/components/rubric.py) | `from harness_kit.components import check_rubric` |
 
-For async applications, import `acheck_evidence`, `aconfirm_action` or
-`aextract_and_check`. For a ready-made LangGraph evidence node, import
+For async applications, import `acheck_evidence`, `aconfirm_action`,
+`aextract_and_check` or `acheck_rubric`. For a ready-made LangGraph evidence node, import
 `evidence_node`.
 
-### Portable Evidence Checker
+### Portable components
 
-Run `python tools/export_evidence_checker.py` to build a downloadable Evidence
-Checker folder and ZIP in `dist`. Copy the folder into an existing Python
-project and use `from evidence_checker import attach` to check and correct
-replies before delivery. The same folder works in LangGraph. See the
-[component guide](docs/components/evidence/COMPONENT.md) for setup and an
-offline example. Installed Harness Kit callers can use
-`from harness_kit.components import attach_evidence`.
+Run `python tools/export_components.py` to build folders and ZIPs in `dist`.
+Copy the folder for the check you need. Each folder works in plain Python and
+can attach to a LangGraph answer node.
 
-### Planned components
+| Folder | Guide |
+|---|---|
+| `evidence_checker` | [Check a reply against trusted sources](docs/components/evidence/COMPONENT.md) |
+| `action_confirmation` | [Confirm a destination outcome](docs/components/action/COMPONENT.md) |
+| `extract_and_check` | [Use source-checked fields](docs/components/extract_and_check/COMPONENT.md) |
+| `rubric_checker` | [Apply a rubric before replying](docs/components/rubric/COMPONENT.md) |
 
-The proposed paths and imports below describe future releases.
+Use one attachment for multiple checks. The same API is available from
+`harness_kit.components` for installed projects.
 
-| Plan | What it would do | Proposed code | Proposed import |
-|---|---|---|---|
-| Rubric checker (conditional) | Report findings and criterion coverage for a draft | `src/harness_kit/components/rubric.py` | `from harness_kit.components import check_rubric` |
+```python
+from action_confirmation import action_check, attach_checks
+from evidence_checker import evidence_check
+from rubric_checker import rubric_check
+
+answer = attach_checks(
+    answer,
+    evidence_check(model=model),
+    action_check(lookup=read_destination),
+    rubric_check(model=model, criteria=["Use a concise status message."]),
+)
+```
+
+The host runs once. Checks apply extraction, evidence, action confirmation and
+rubric evaluation in that order. On an action path, the destination status
+determines the final reply. Keep these checks before display and storage.
 
 ## Install and run
 

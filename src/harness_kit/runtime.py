@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextvars import copy_context
 from dataclasses import dataclass
 from functools import partial
-from typing import TYPE_CHECKING, Any, Literal, Protocol, TypeVar
+from typing import TYPE_CHECKING, Any, ClassVar, Literal, Protocol, TypeVar
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -75,6 +75,7 @@ class ModelRequest(Schema):
 
 
 class ModelReply(Schema):
+    _harness_kit_reply: ClassVar[bool] = True
     value: Any
     input_tokens: int | None = Field(default=None, ge=0)
     output_tokens: int | None = Field(default=None, ge=0)
@@ -267,6 +268,8 @@ class Execution:
             self.exhausted = True
             raise Halt("token_limit")
         response = await self.attempt(stage, "model", model, request)
+        if isinstance(response, BaseModel) and getattr(type(response), "_harness_kit_reply", False):
+            response = ModelReply.model_validate(response, from_attributes=True)
         if isinstance(response, ModelReply):
             if response.input_tokens is not None:
                 self.metrics.input_tokens = (self.metrics.input_tokens or 0) + response.input_tokens

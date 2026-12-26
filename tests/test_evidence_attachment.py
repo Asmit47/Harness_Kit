@@ -173,13 +173,16 @@ async def test_compiled_graph_final_invocation(async_call):
         await checked.ainvoke({}, stream_mode="messages")
 
 
-def test_exported_archive_runs_with_only_pydantic(tmp_path):
-    script = Path(__file__).resolve().parents[1] / "tools/export_evidence_checker.py"
-    subprocess.run([sys.executable, str(script), "--output", str(tmp_path)], check=True)
+def run_exported_components(tmp_path, script_args, example):
+    script = Path(__file__).resolve().parents[1] / "tools/export_components.py"
+    subprocess.run(
+        [sys.executable, str(script), "--output", str(tmp_path), *script_args], check=True
+    )
     isolated = tmp_path / "clean"
     isolated.mkdir()
-    with ZipFile(next(tmp_path.glob("evidence_checker-*.zip"))) as archive:
-        archive.extractall(isolated)
+    for path in tmp_path.glob("*.zip"):
+        with ZipFile(path) as archive:
+            archive.extractall(isolated)
 
     # Expose only Pydantic and its dependencies to a Python process with site imports disabled.
     for name in (
@@ -193,8 +196,6 @@ def test_exported_archive_runs_with_only_pydantic(tmp_path):
         location = Path(spec.origin)
         location = location.parent if spec.submodule_search_locations else location
         (isolated / location.name).symlink_to(location, target_is_directory=location.is_dir())
-    guide = (isolated / "evidence_checker/COMPONENT.md").read_text(encoding="utf-8")
-    example = guide.split("```python\n", 1)[1].split("```", 1)[0]
     setup = """import importlib.util
 import sys
 
@@ -203,11 +204,80 @@ for name in ("harness_kit", "langchain_core", "langgraph"):
     assert importlib.util.find_spec(name) is None, name
 """
     completed = subprocess.run(
-        [sys.executable, "-I", "-S", "-c", setup + example],
-        check=True,
+        [sys.executable, "-I", "-S", "-c", setup + example(isolated)],
         cwd=isolated,
         capture_output=True,
         text=True,
     )
-    assert completed.stdout.strip().startswith(SUPPORTED)
-    assert UNSUPPORTED not in completed.stdout
+    assert completed.returncode == 0, completed.stderr
+    return completed.stdout.strip()
+
+
+@pytest.mark.parametrize(
+    "folder,expected",
+    [
+        (
+            "evidence_checker",
+            SUPPORTED + "\n\nI couldn’t verify every detail against the available sources.",
+        ),
+        ("action_confirmation", "The action is pending."),
+        ("extract_and_check", "{'amount': 1499}"),
+        ("rubric_checker", "Your request is pending."),
+    ],
+)
+def test_exported_archive_runs_with_only_pydantic(tmp_path, folder, expected):
+    def example(isolated):
+        guide = (isolated / folder / "COMPONENT.md").read_text(encoding="utf-8")
+        return guide.split("```python\n", 1)[1].split("```", 1)[0]
+
+    assert run_exported_components(tmp_path, ["--component", folder], example) == expected
+
+
+def test_downloaded_checks_compose_with_one_model_reply_type(tmp_path):
+    def example(_):
+        return """
+from action_confirmation import action_check, attach_checks
+from evidence_checker import ModelReply, evidence_check
+from extract_and_check import extract_check
+from rubric_checker import rubric_check
+from pydantic import BaseModel
+
+class Receipt(BaseModel):
+    amount: int
+
+def model(request):
+    if request.stage == "extraction.extract":
+        result = {"fields": [{"field": "amount", "value": 1499, "quote": "Refund ₹1499."}]}
+    elif request.stage == "extraction.verify":
+        result = {"decisions": [{"index": 0, "verdict": "supported", "reason": "Exact amount"}]}
+    elif request.stage == "evidence.verify":
+        result = {"verdicts": [
+            {"claim_id": "C1", "verdict": "unsupported", "reason": "No confirmation", "evidence": []}
+        ]}
+    else:
+        assert request.stage == "review.evaluate"
+        assert request.data["artifact"] == "I couldn’t confirm whether the action completed."
+        result = {"checked": [0], "findings": []}
+    return ModelReply(value=result, input_tokens=5, output_tokens=2)
+
+def agent():
+    return {
+        "answer": "Refund completed.",
+        "sources": [{"id": "policy", "text": "Refunds may be delayed."}],
+        "document": "Refund ₹1499.",
+    }
+
+answer = attach_checks(
+    agent,
+    rubric_check(model=model, criteria=["Use a short status"]),
+    action_check(),
+    evidence_check(model=model),
+    extract_check(model=model, schema=Receipt),
+)
+result = answer()
+assert result["answer"] == "I couldn’t confirm whether the action completed."
+assert result["extracted"] == {"amount": 1499}
+print("Four independent downloads composed successfully.")
+"""
+
+    assert run_exported_components(tmp_path, [], example).startswith("Four independent downloads")

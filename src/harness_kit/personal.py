@@ -20,6 +20,7 @@ from langgraph.runtime import Runtime
 from langgraph.types import Command, interrupt
 from pydantic import BaseModel, Field, JsonValue, ValidationError
 
+from ._action_receipt import ActionReceipt as ActionReceipt
 from .runtime import (
     Execution,
     Halt,
@@ -131,13 +132,6 @@ class Approval(Schema):
 
 class ApprovalError(ValueError):
     """The action could not be matched to a resumable run for this caller."""
-
-
-class ActionReceipt(Schema):
-    action_id: str
-    tool: str
-    status: Literal["succeeded", "rejected", "unknown", "skipped"]
-    observation: str = ""
 
 
 class Event(Schema):

@@ -7,7 +7,8 @@ from typing import Annotated, Any, Literal
 
 from pydantic import ConfigDict, Field, StringConstraints
 
-from ..runtime import Execution, Halt, Limits, Model, Output, Result, Schema, as_model, run_sync
+from ..runtime import Execution, Halt, Limits, Result, Schema, as_model, run_sync
+from ._judgment import _judge_evidence
 
 _DEFAULT_LIMITS = Limits(model_calls=4, tool_calls=0, seconds=60)
 _Nonblank = Annotated[str, StringConstraints(pattern=r"\S")]
@@ -66,25 +67,6 @@ def _grounded(
 ) -> bool:
     return len({ref.source_id for ref in evidence}) >= min_sources and all(
         ref.quote.strip() and ref.quote in sources.get(ref.source_id, "") for ref in evidence
-    )
-
-
-async def _judge_evidence(
-    execution: Execution,
-    model: Model,
-    stage: str,
-    schema: type[Output],
-    *,
-    focus: str,
-    directions: str,
-    data: dict[str, Any],
-) -> Output:
-    return await execution.ask(
-        model,
-        stage,
-        schema,
-        focus + "fully entailed by its quoted evidence. " + directions,
-        data,
     )
 
 

@@ -2,9 +2,10 @@
 
 Use this component when a field needs both an exact source span and a separate
 judgment that the span supports the value. You supply decoded document text, a
-Pydantic model class and a model. The component runs a bounded LangGraph
-subgraph that extracts candidates, checks their evidence and can attempt one
-targeted repair pass.
+Pydantic model class and a model. The component extracts candidates, checks
+their evidence and can attempt one targeted repair pass under the same budget.
+Use the [portable component guide](COMPONENT.md) to attach it in Python or
+LangGraph.
 
 ## Call it from Python
 

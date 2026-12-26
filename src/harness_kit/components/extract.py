@@ -5,11 +5,9 @@ from __future__ import annotations
 import json
 from typing import Annotated, Any, Literal, cast
 
-from langgraph.graph import END, START, StateGraph
-from langgraph.runtime import Runtime
 from pydantic import Field, JsonValue, StringConstraints, TypeAdapter
 
-from ..extraction import (
+from .._extraction import (
     Data,
     Document,
     ExtractionConfig,
@@ -22,8 +20,8 @@ from ..extraction import (
     _ExtractionStages,
     _validated_candidates,
 )
-from ..runtime import Execution, Halt, Limits, Schema, encode, graph_config, run_sync
-from .evidence import _judge_evidence
+from ..runtime import Execution, Halt, Limits, Schema, encode, run_sync
+from ._judgment import _judge_evidence
 
 _Verdict = Literal["supported", "unsupported", "uncertain"]
 _Nonblank = Annotated[str, StringConstraints(pattern=r"\S")]
@@ -68,24 +66,6 @@ class _State(ExtractionState, total=False):
 
 
 class _CheckedExtraction(_ExtractionStages):
-    def __init__(self, model: Any, config: ExtractionConfig):
-        super().__init__(model, config)
-        graph = StateGraph(_State, context_schema=Execution)
-        graph.add_node("chunk", self._chunk)
-        graph.add_node("extract", self._extract)
-        graph.add_node("check", self._check)
-        graph.add_node("repair", self._repair_checked)
-        graph.add_node("recheck", self._check)
-        graph.add_edge(START, "chunk")
-        graph.add_edge("chunk", "extract")
-        graph.add_edge("extract", "check")
-        graph.add_conditional_edges(
-            "check", self._should_repair_checked, {True: "repair", False: END}
-        )
-        graph.add_edge("repair", "recheck")
-        graph.add_edge("recheck", END)
-        self.graph = graph.compile()
-
     async def _judge(
         self, state: _State, execution: Execution, checks: list[_Check]
     ) -> list[FieldEvidenceDecision]:
@@ -142,8 +122,7 @@ class _CheckedExtraction(_ExtractionStages):
             )
         return decisions
 
-    async def _check(self, state: _State, runtime: Runtime[Execution]) -> dict[str, Any]:
-        execution = runtime.context
+    async def _check(self, state: _State, execution: Execution) -> _State:
         decisions = {
             (item.field, encode(item.value), item.span.start, item.span.end): item
             for item in state.get("decisions", [])
@@ -202,18 +181,15 @@ class _CheckedExtraction(_ExtractionStages):
                 summary["fields"].pop(name)
                 if state["schema"].model_fields[name].is_required():
                     summary["missing"].append(name)
-        return {
-            **summary,
-            "candidates": retained,
-            "decisions": list(decisions.values()),
-            "targets": sorted(targets),
-        }
-
-    def _should_repair_checked(self, state: _State) -> bool:
-        return self.config.repair and bool(state["targets"])
-
-    async def _repair_checked(self, state: _State, runtime: Runtime[Execution]) -> dict[str, Any]:
-        return await self._repair_fields(state, runtime.context, state["targets"], reserve=1)
+        return cast(
+            _State,
+            {
+                **summary,
+                "candidates": retained,
+                "decisions": list(decisions.values()),
+                "targets": sorted(targets),
+            },
+        )
 
 
 def _changed_fields(
@@ -244,16 +220,21 @@ async def aextract_and_check(
     config: ExtractionConfig | None = None,
     limits: Limits | None = None,
 ) -> ExtractAndCheckResult[Data]:
-    """Invoke the bounded extraction, verification and optional repair subgraph."""
+    """Run bounded extraction, verification and optional targeted repair."""
     document = _document_for(text, schema)
     config = config or ExtractionConfig()
     if limits is not None:
         config = config.model_copy(update={"limits": limits})
     checker = _CheckedExtraction(model, config)
     execution = Execution(config.limits)
-    state = await checker.graph.ainvoke(
-        _State(document=document, schema=schema), config=graph_config(), context=execution
-    )
+    state = _State(document=document, schema=schema)
+    state["chunks"] = checker._chunk(state)["chunks"]
+    state = cast(_State, {**state, **await checker._extract(state, execution)})
+    state.update(await checker._check(state, execution))
+    if config.repair and state["targets"]:
+        repair = await checker._repair_fields(state, execution, state["targets"], reserve=1)
+        state = cast(_State, {**state, **repair})
+        state.update(await checker._check(state, execution))
     covered = _covered_chars(state["successful"])
     complete = (
         state["data"] is not None and covered == len(document.text) and not execution.exhausted

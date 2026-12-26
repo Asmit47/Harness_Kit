@@ -9,7 +9,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import ConfigDict, Field, JsonValue, StringConstraints
 
-from ..personal import ActionReceipt
+from .._action_receipt import ActionReceipt as ActionReceipt
 from ..runtime import Execution, Halt, Limits, Schema, encode, run_sync
 
 _Nonblank = Annotated[str, StringConstraints(pattern=r"\S")]
