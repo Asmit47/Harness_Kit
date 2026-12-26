@@ -1,20 +1,34 @@
 # Harness Kit
 
-Python 3.11+ workflows and standalone components built on LangGraph. Bring a
-LangChain chat model or a typed callable and the tools your application uses.
+**Plug-and-play reliability components for AI agents.**
 
-## Complete harnesses
+Add evidence checking, action confirmation, source-verified extraction, and rubric-based review to an existing agent without rebuilding its workflow. Use your own model, tools, and agent state.
 
-| Harness | What it does | Code | Import |
-|---|---|---|---|
-| [Research](docs/capabilities/research.md) | Find sources, check citations and flag disagreements | [research.py](src/harness_kit/research.py) | `from harness_kit import ResearchHarness` |
-| [Personal AI](docs/capabilities/personal.md) | Use scoped memory, run lookups and pause for write approval | [personal.py](src/harness_kit/personal.py) | `from harness_kit import PersonalHarness` |
-| [Extraction](docs/capabilities/extraction.md) | Turn text into validated fields with exact source offsets | [extraction.py](src/harness_kit/extraction.py) | `from harness_kit import ExtractionHarness` |
-| [Review](docs/capabilities/review.md) | Check a draft against a rubric and optionally revise it | [review.py](src/harness_kit/review.py) | `from harness_kit import ReviewHarness` |
+Python 3.11+ · Plain Python and LangGraph · Apache 2.0
+
+## See it in action
+
+An agent submits a refund request. Its draft claims the refund is complete, but the destination still reports a pending payment.
+
+| Original reply | Checked reply |
+|---|---|
+| Your ₹1,499 refund was completed. | The action is pending. |
+
+Action Confirmation checks the destination's actual status before the agent delivers its reply. The simulated quickstart performs one refund write; verification uses a read-only lookup.
+
+```python
+from action_confirmation import attach
+
+reply = attach(reply, lookup=read_destination)
+```
+
+The example assumes the component folder is already in your project and the host supplies the action receipt, intended effect, and a trusted lookup. For a stateful LangGraph agent, attach the check at the answer node before compiling the graph so only the checked message is saved and displayed.
+
+**[Try the five-minute quickstart](docs/components/quickstart.md)** — simulated tools, no model or payment credentials required.
 
 ## Standalone components
 
-Add a capability to your existing application or LangGraph workflow.
+Choose only the checks your agent needs. Each works on its own or alongside the others.
 
 | Component | What it does | Code | Import |
 |---|---|---|---|
@@ -27,15 +41,9 @@ For async applications, import `acheck_evidence`, `aconfirm_action`,
 `aextract_and_check` or `acheck_rubric`. For a ready-made LangGraph evidence node, import
 `evidence_node`.
 
-### Portable components
+## Portable components
 
-Run `python tools/export_components.py` to build folders and ZIPs in `dist`.
-Copy the folder for the check you need. Each folder works in plain Python and
-can attach to a LangGraph answer node.
-
-Start with the simulated refund to see an unchecked success claim become a
-pending status. It runs from the ZIP with no agent checkout or credentials.
-[Five-minute quickstart](docs/components/quickstart.md)
+From a checkout, run `python tools/export_components.py` to build individual folders and ZIPs in `dist`. Copy only the folder you need into your application. Each includes a component guide, requirements, and runnable example. No installation of the full Harness Kit library is required.
 
 | Folder | Guide |
 |---|---|
@@ -63,6 +71,27 @@ answer = attach_checks(
 The host runs once. Checks apply extraction, evidence, action confirmation and
 rubric evaluation in that order. On an action path, the destination status
 determines the final reply. Keep these checks before display and storage.
+
+## Reliability and evaluation
+
+The [offline reliability report](docs/reliability.md) records:
+
+- **171 passing tests**, with **95.32% line coverage**, for version 0.2.1.
+- **All 15 nonempty component combinations** tested in plain Python and LangGraph, with sync/async hosts and different check orders.
+- Tests covering missing or conflicting evidence, misleading tool results, pending actions, cancellation, and preservation of checked conversation history.
+
+These tests use scripted models and simulated destinations. A controlled live-model comparison against a hand-written checker and an agent without checks is still pending; no production accuracy, latency, or token-cost improvement is claimed.
+
+## Complete harnesses
+
+Prefer a ready-made end-to-end workflow? The original LangGraph harnesses remain available.
+
+| Harness | What it does | Code | Import |
+|---|---|---|---|
+| [Research](docs/capabilities/research.md) | Find sources, check citations and flag disagreements | [research.py](src/harness_kit/research.py) | `from harness_kit import ResearchHarness` |
+| [Personal AI](docs/capabilities/personal.md) | Use scoped memory, run lookups and pause for write approval | [personal.py](src/harness_kit/personal.py) | `from harness_kit import PersonalHarness` |
+| [Extraction](docs/capabilities/extraction.md) | Turn text into validated fields with exact source offsets | [extraction.py](src/harness_kit/extraction.py) | `from harness_kit import ExtractionHarness` |
+| [Review](docs/capabilities/review.md) | Check a draft against a rubric and optionally revise it | [review.py](src/harness_kit/review.py) | `from harness_kit import ReviewHarness` |
 
 ## Install and run the full library
 
